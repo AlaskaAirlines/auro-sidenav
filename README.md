@@ -25,7 +25,7 @@ The following sections are editable by making changes to the following files:
 <!-- AURO-GENERATED-CONTENT:END -->
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=./docs/partials/readmeAddlInfo.md) -->
 <!-- The below content is automatically added from ./docs/partials/readmeAddlInfo.md -->
-Importing `auro-sidenav` also registers `auro-sidenavitem` and `auro-sidenavsection`. You need all three to build the navigation.
+Importing `auro-sidenav` also registers `auro-sidenavitem` and `auro-sidenavsection`. You need `auro-sidenav` and `auro-sidenavitem` to build the navigation, and add `auro-sidenavsection` to group links.
 
 Use `auro-sidenavitem`, an extension of `auro-hyperlink`, for each link, and set `href` and `target` as you would on a link. Use `auro-sidenavsection`, an extension of `auro-accordion`, to group links under a trigger.
 
@@ -118,7 +118,7 @@ AuroSideNav.register('custom-sidenav');
 AuroSideNavItem.register('custom-sidenavitem');
 AuroSideNavSection.register('custom-sidenavsection');</code></pre>
 
-These calls create `<custom-sidenav>`, `<custom-sidenavitem>`, and `<custom-sidenavsection>`, which can sit on the same page as `<auro-sidenav>`, `<auro-sidenavitem>`, and `<auro-sidenavsection>`. Renamed items don't currently become selected when someone clicks them, unless they have an `href`.
+These calls create `<custom-sidenav>`, `<custom-sidenavitem>`, and `<custom-sidenavsection>`, which can sit on the same page as `<auro-sidenav>`, `<auro-sidenavitem>`, and `<auro-sidenavsection>`. A renamed item doesn't currently become selected when someone clicks it or presses Enter on it. The sidenav only selects `auro-sidenavitem` elements.
 <!-- AURO-GENERATED-CONTENT:END -->
 <div class="exampleWrapper exampleWrapper--flex">
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=./apiExamples/custom.html) -->

@@ -1,6 +1,21 @@
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=./../docs/api.md) -->
 <!-- AURO-GENERATED-CONTENT:END -->
 
+## Basic
+
+<div class="exampleWrapper">
+  <!-- AURO-GENERATED-CONTENT:START (FILE:src=./../apiExamples/basic.html) -->
+  <!-- AURO-GENERATED-CONTENT:END -->
+</div>
+
+<auro-accordion alignRight>
+  <span slot="trigger">See code</span>
+
+<!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/basic.html) -->
+<!-- AURO-GENERATED-CONTENT:END -->
+
+</auro-accordion>
+
 ## Sidenav item
 
 The `<auro-sidenavitem>` element is an [extension](https://lit.dev/docs/components/defining/) of `<auro-hyperlink>` element. All of the [auro-hyperlink API](https://auro.alaskaair.com/components/auro/hyperlink/api) are therefore exposed through the `auro-sidenavitem`.
@@ -38,7 +53,7 @@ For more options, see the [auro-accordion documentation](https://auro.alaskaair.
 </auro-accordion>
 
 
-## Property & Attribute Examples
+## Property and attribute examples
 
 ### Selected
 
@@ -72,7 +87,7 @@ Add `static` to keep the sidenav open at all times. Without it, the heading beco
 
 </auro-accordion>
 
-## Slot Examples
+## Slot examples
 
 ### Aria label
 
@@ -106,11 +121,7 @@ The `heading` slot holds the heading shown above the links. When the sidenav isn
 
 </auro-accordion>
 
-## CSS Shadow Part Examples
-
-<!-- Add all CSS Shadow Part examples here, remove section if none exist -->
-
-## Common Usage Patterns & Functional Examples
+## Common usage patterns
 
 ### Responsive
 
@@ -129,9 +140,9 @@ The following example adds `static` when the window is wide enough and removes i
  
 </auro-accordion>
 
-## Restyle Component with CSS Variables
+## Restyle with CSS custom properties
 
-Change these custom properties to restyle the component.
+Restyle the component by changing the values of the following tokens.
 
 <!-- Remove section if component does not have any component specific tokens -->
 
