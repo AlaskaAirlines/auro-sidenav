@@ -1,6 +1,6 @@
 <!--
  THIS PAGE'S CONTENT SHOULD BE KEPT MINIMAL.
- ONLY ADD EXAMPLES THAT ARE TRULY NECESSARY FOR THE INDEX PAGE — THE BASIC EXAMPLE IS USUALLY ENOUGH.
+ ONLY ADD EXAMPLES THAT ARE TRULY NECESSARY FOR THE INDEX PAGE. THE BASIC EXAMPLE IS USUALLY ENOUGH.
  ALL OTHER EXAMPLES SHOULD GO IN THE API DOCUMENTATION.
 -->
 
@@ -11,7 +11,7 @@
 `<auro-sidenav>` is an [HTML custom element](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_custom_elements) that lets people move between pages, or between sections of one page, from a navigation list at the side of a page.
 <!-- AURO-GENERATED-CONTENT:END -->
 
-## Use Cases
+## Use cases
 
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=./../docs/partials/useCases.md) -->
 <!-- The below content is automatically added from ./../docs/partials/useCases.md -->
@@ -25,7 +25,7 @@ Use `<auro-sidenav>` when people need to:
 
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=../docs/partials/readmeAddlInfo.md) -->
 <!-- The below content is automatically added from ../docs/partials/readmeAddlInfo.md -->
-Importing `auro-sidenav` also registers `auro-sidenavitem` and `auro-sidenavsection`. You need all three to build the navigation.
+Importing `auro-sidenav` also registers `auro-sidenavitem` and `auro-sidenavsection`. You need `auro-sidenav` and `auro-sidenavitem` to build the navigation, and add `auro-sidenavsection` to group links.
 
 Use `auro-sidenavitem`, an extension of `auro-hyperlink`, for each link, and set `href` and `target` as you would on a link. Use `auro-sidenavsection`, an extension of `auro-accordion`, to group links under a trigger.
 
@@ -40,7 +40,7 @@ By default, `auro-sidenav` collapses into an accordion. Add the `static` attribu
 script adds and removes `static` as the window resizes. To see it work, resize the window with the **Responsive**
 example in view.
 
-_This code example is a wrapper around the native `window.matchMedia`. Though Sidenav functions in SSR, this specific 
+_This code example is a wrapper around the native `window.matchMedia`. Though `auro-sidenav` functions in SSR, this specific 
 function has a dependency on the browser environment._
 
 <pre class="language-javascript"><code class="language-javascript">// This design token variable can be whatever/from wherever you want
@@ -91,7 +91,7 @@ import useMediaQuery from '@mui/material/useMediaQuery';
 }</code></pre>
 <!-- AURO-GENERATED-CONTENT:END -->
 
-## Example(s)
+## Examples
 
 ### Basic
 
