@@ -37,6 +37,12 @@ Example:
 | ariaLabel | Text that screen readers announce as the name of the navigation, such as "History of Alaska Airlines". Defaults to "Main".     |
 | heading   | The heading shown above the links. When the sidenav isn't `static`, it's also the button that expands and collapses the links. |
 
+### CSS shadow parts
+
+| Name           | Relevant when | Description                                                                                         |
+| -------------- | ------------- | --------------------------------------------------------------------------------------------------- |
+| accordion-root | `!static`     | The `auro-accordion` element that wraps the heading and the links, rendered unless `static` is set. |
+
 ### CSS custom properties
 
 | Name                         | Description                |
@@ -63,10 +69,11 @@ Example:
 
 ### Properties and attributes
 
-| Properties | Attributes | Modifiers | Type   | Default | Category | Description                                                                                                                                                                                                                                                                                                                                                                                                           |
-| ---------- | ---------- | --------- | ------ | ------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| href       | href       |           | string |         | behavior | Sets the address the link goes to, such as `/trips` or `https://www.alaskaair.com` (the link's `href`). Without a usable `href`, a standard or `nav` link without a `role` shows its content as plain text, and a `cta` link renders as a button.<br><br>Security: a `javascript:`, `data:`, or `vbscript:` address could run code, so the link drops it, but don't pass untrusted input as `href`.                   |
-| target     | target     |           | string |         | behavior | Sets where the linked page opens, such as `_blank` for a new tab or `_self` for the current tab (the link's `target`). When the link has a usable `href`, `_blank` also adds an icon after the content: a new-window icon for links to the same site, or an external-link icon for other sites. Links count as another site unless the hostname matches exactly, so `www.` and other subdomains count as other sites. |
+| Properties | Attributes | Modifiers | Type    | Default | Category | Description                                                                                                                                                                                                                                                                                                                                                                                                           |
+| ---------- | ---------- | --------- | ------- | ------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| href       | href       |           | string  |         | behavior | Sets the address the link goes to, such as `/trips` or `https://www.alaskaair.com` (the link's `href`). Without a usable `href`, a standard or `nav` link without a `role` shows its content as plain text, and a `cta` link renders as a button.<br><br>Security: a `javascript:`, `data:`, or `vbscript:` address could run code, so the link drops it, but don't pass untrusted input as `href`.                   |
+| target     | target     |           | string  |         | behavior | Sets where the linked page opens, such as `_blank` for a new tab or `_self` for the current tab (the link's `target`). When the link has a usable `href`, `_blank` also adds an icon after the content: a new-window icon for links to the same site, or an external-link icon for other sites. Links count as another site unless the hostname matches exactly, so `www.` and other subdomains count as other sites. |
+|            | selected   |           | boolean |         |          | Marks the item as the current one, shown with a colored left border and colored text. Inside `auro-sidenav`, clicking an item or pressing Enter on it moves `selected` to that item, unless the item has an `href`.                                                                                                                                                                                                   |
 
 ### Methods
 
@@ -167,7 +174,8 @@ Key capabilities:
 
 - **Groups links**: Put `auro-sidenavitem` elements in the default slot and the section's heading in the `trigger` slot.
 - **Expands and collapses**: Activating the trigger shows or hides the links.
-- **Set up by the sidenav**: Inside `auro-sidenav`, each section gets a chevron and fills the width of the sidenav automatically.
+- **Fills its container**: The section always fills the width of its container.
+- **Shows a chevron in the sidenav**: Inside `auro-sidenav`, each section gets a chevron automatically.
 
 Example:
 
@@ -179,13 +187,6 @@ Example:
   </auro-sidenavsection>
 </auro-sidenav>
 ```
-
-### Properties and attributes
-
-| Properties | Attributes | Modifiers | Type    | Default | Description                                                         |
-| ---------- | ---------- | --------- | ------- | ------- | ------------------------------------------------------------------- |
-| expandUp   | expandup   |           | boolean |         | Reveals the expanded content above the trigger instead of below it. |
-|            | alignright |           | boolean |         | Aligns the trigger to the right edge of the accordion's container.  |
 
 ### Methods
 

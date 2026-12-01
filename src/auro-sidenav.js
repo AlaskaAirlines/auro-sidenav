@@ -40,6 +40,8 @@ import tokensCss from "./styles/tokens.scss";
  *
  * @cssprop --ds-auro-sidenav-text-color - Color of the sidenav text.
  *
+ * @csspart accordion-root - The `auro-accordion` element that wraps the heading and the links, rendered unless `static` is set. {@relevantWhen !static}
+ *
  * @slot - The navigation links and sections, built with `auro-sidenavitem` and `auro-sidenavsection` elements.
  * @slot ariaLabel - Text that screen readers announce as the name of the navigation, such as "History of Alaska Airlines". Defaults to "Main".
  * @slot heading - The heading shown above the links. When the sidenav isn't `static`, it's also the button that expands and collapses the links.
