@@ -1,7 +1,6 @@
-The `auro-sidenav` component is configured to remain in "mobile" (read: accordion dropdown) form until passed the
-`static` attribute. See the code example below for a vanilla JavaScript solution to add and remove this attribute
-automatically when resizing the browser window. To see this code in action, resize the window for the **Responsive**
-example farther down the page.
+By default, `auro-sidenav` collapses into an accordion. Add the `static` attribute to keep it open. The following
+script adds and removes `static` as the window resizes. To see it work, resize the window with the **Responsive**
+example in view.
 
 _This code example is a wrapper around the native `window.matchMedia`. Though Sidenav functions in SSR, this specific 
 function has a dependency on the browser environment._
@@ -33,8 +32,7 @@ windowMediaMatcher.onchange = toggleSidenavCollapse;
 window.onload = toggleSidenavCollapse;
 ```
 
-**NOTE:** When using the above code outside of React or other frameworks, please place your script tag somewhere below
-the sidenav in your HTML.
+**Note:** When you use the script outside React or another framework, place the script tag below the sidenav in your HTML.
 
 ```html
 <body>
@@ -46,7 +44,7 @@ the sidenav in your HTML.
 </body>
 ```
 
-You may also leverage things like `useMediaQuery` from React MUI, or similar media query functions.
+You can also use a media query helper, such as `useMediaQuery` from React MUI.
 
 ```javascript
 import * as React from 'react';
@@ -57,6 +55,11 @@ export default function ResponsiveSidenav() {
   const breakpointPx = getComputedStyle(document.documentElement).getPropertyValue(DESIGN_TOKEN_VARIABLE)
   const isMediumScreen = useMediaQuery(`(min-width: ${breakpointPx})`);
 
-  return <auro-sidenav static={isMediumScreen}>{`(min-width: ${breakpointPx}) matches: ${matches}`}</auro-sidenav>;
+  return (
+    <auro-sidenav static={isMediumScreen}>
+      <span slot="heading">Pet travel policies</span>
+      <auro-sidenavitem href="/content/travel-info/pets">Pet travel overview</auro-sidenavitem>
+    </auro-sidenav>
+  );
 }
 ```

@@ -21,7 +21,7 @@
     "node": ">=20"
   },
   "dependencies": {
-    "lit": "^3.3.2"
+    "lit": "^3.3.3"
   },
   "devDependencies": {
     "@aurodesignsystem/auro-accordion": "^6.4.1",
@@ -51,7 +51,8 @@
     "web components"
   ],
   "scripts": {
-    "build": "auro build",
+    "build": "auro build && npm run cem:check",
+    "cem:check": "auro cem-check --strict",
     "build:version": "node ./scripts/version.mjs",
     "dev": "auro dev -w -s",
     "dev:open": "auro dev -w -s --open",

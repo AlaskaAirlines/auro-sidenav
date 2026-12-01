@@ -18,13 +18,31 @@ import styleCss from "./styles/style.scss";
 import tokensCss from "./styles/tokens.scss";
 
 /**
- * The `auro-sidenav` element provides users a way to create navigational interfaces on the left-hand
- * side of a page to navigate to separate pages or different sections within the same page.
+ * A navigation list for the side of a page that links to other pages or to sections of the same page.
+ *
+ * Key capabilities:
+ *
+ * - **Collapses by default**: Without `static`, the heading becomes a button that expands and collapses the links.
+ * - **Stays open**: Add `static` to keep the links visible at all times.
+ * - **Groups links**: Place `auro-sidenavsection` elements inside to group `auro-sidenavitem` links under a trigger.
+ *
+ * Example:
+ *
+ * ```html
+ * <auro-sidenav static>
+ *   <span slot="heading">Pet travel policies</span>
+ *   <auro-sidenavitem href="/content/travel-info/pets">Pet travel overview</auro-sidenavitem>
+ * </auro-sidenav>
+ * ```
+ *
+ * @summary A side navigation list that can collapse into an accordion and group links into sections.
  * @customElement auro-sidenav
  *
- * @slot - Default slot of the sidenav. Please construct using `auro-sidenavitems` and `auro-sidenavsections`.
- * @slot ariaLabel - Defines what to use as the `aria-label` of the sidenav.
- * @slot heading - Defines what to use as the header of the sidenav.
+ * @cssprop --ds-auro-sidenav-text-color - Color of the sidenav text.
+ *
+ * @slot - The navigation links and sections, built with `auro-sidenavitem` and `auro-sidenavsection` elements.
+ * @slot ariaLabel - Text that screen readers announce as the name of the navigation, such as "History of Alaska Airlines". Defaults to "Main".
+ * @slot heading - The heading shown above the links. When the sidenav isn't `static`, it's also the button that expands and collapses the links.
  */
 
 // build the component class
@@ -53,7 +71,7 @@ export class AuroSideNav extends LitElement {
     return {
 
       /**
-       * When applied, the sidenav will expand to an open state and can't be collapsed.
+       * Keeps the sidenav open so it can't be collapsed. Without it, the heading becomes a button that expands and collapses the links.
        */
       static: {
         type: Boolean,
@@ -63,12 +81,11 @@ export class AuroSideNav extends LitElement {
   }
 
   /**
-   * This will register this element with the browser.
-   * @param {string} [name="auro-sidenav"] - The name of the element that you want to register.
+   * Registers the element with the browser under a tag name.
+   * @param {string} [name="auro-sidenav"] - The tag name to register the element under.
    *
    * @example
-   * AuroSideNav.register("custom-sidenav") // this will register this element to <custom-sidenav/>
-   *
+   * AuroSideNav.register("custom-sidenav"); // Registers the element as <custom-sidenav>.
    */
   static register(name = "auro-sidenav") {
     AuroLibraryRuntimeUtils.prototype.registerComponent(name, AuroSideNav);
@@ -85,14 +102,14 @@ export class AuroSideNav extends LitElement {
   }
 
   /**
-   * Used to update sidenavitem tiers on construction and @slotchange event.
+   * Updates the tier of each `auro-sidenavitem` after the first render and when the slotted content changes.
    * @private
    */
   handleSlotChange() {
     /**
-     * Recursive helper function used to recurse through children and attach tiers to sidenavitems.
-     * @param {*} node Describes node to apply slot changes to.
-     * @param {*} depth Describes depth that specified `node` exists in relative DOM tree.
+     * Recursively sets the tier of each `auro-sidenavitem` inside a node.
+     * @param {Element} node - The element whose children to update.
+     * @param {number} depth - The level of `node` in the sidenav, where the sidenav itself is 0.
      * @private
      */
     function handleSlotChangeHelper(node, depth) {
@@ -120,8 +137,8 @@ export class AuroSideNav extends LitElement {
   }
 
   /**
-   * Used to update selected menu when navigating in-page content.
-   * @param {Event} event - Mousedown event.
+   * Marks the clicked `auro-sidenavitem` as selected when it has no `href`.
+   * @param {MouseEvent} event - The mousedown event.
    * @private
    */
   handleMouseDown(event) {
@@ -139,9 +156,9 @@ export class AuroSideNav extends LitElement {
   }
 
   /**
-   * Manage Enter keyboard events.
+   * Called when a key is pressed in the sidenav. Marks the focused `auro-sidenavitem` as selected when Enter is pressed and the item has no `href`.
    * @private
-   * @param {Object} event - Event object from the browser.
+   * @param {KeyboardEvent} event - The keydown event from the browser.
    */
   handleKeyDown(event) {
     const item = event.target;
@@ -163,7 +180,7 @@ export class AuroSideNav extends LitElement {
   }
 
   /**
-   * Initializes list of sidenavitems in the DOM. This must re-run whenever slotted items change.
+   * Gets the list of `auro-sidenavitem` elements in the sidenav. This must re-run whenever slotted items change.
    * @private
    */
   initItems() {
@@ -173,9 +190,9 @@ export class AuroSideNav extends LitElement {
   }
 
   /**
-   * Updates items so that only specified item is selected.
+   * Updates the items so that only the given item is selected.
    * @private
-   * @param {Object} selectedItem - Item to be selected.
+   * @param {Element} selectedItem - The item to select.
    */
   selectItem(selectedItem) {
     for (const item of this.items) {
@@ -196,12 +213,9 @@ export class AuroSideNav extends LitElement {
   }
 
   /**
-   * See [Lit Element updated](https://lit.dev/docs/v1/components/lifecycle/#updated)
-   * Asynchronously handles updates to the component.
-   * This method is automatically called when properties have been updated.
-   * @param {Map<string | number | symbol, unknown>} changedProperties - A Map of properties that have changed, where
-   * the key is the property name and the value is its previous value.
-   * @returns {Promise<void>} A Promise that resolves when the update is complete.
+   * Called after the component updates. When the sidenav isn't `static`, it listens for nested sections expanding and resizes the collapsed sidenav to fit. See [Lit `updated`](https://lit.dev/docs/components/lifecycle/#updated).
+   * @param {Map<string | number | symbol, unknown>} changedProperties - A map of the changed properties and their previous values.
+   * @returns {Promise<void>} The promise that resolves when the update is complete.
    * @override
    */
   async updated(changedProperties) {
