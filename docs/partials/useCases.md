@@ -1,4 +1,4 @@
-The `<auro-sidenav>` element should be used in situations where users may:
+Use `<auro-sidenav>` when people need to:
 
-* create in-page navigation for long content-heavy pages
-* provide navigation to related pages on a page
+* Move between sections of a long page.
+* Move between related pages, such as the pages of a policy or help center.

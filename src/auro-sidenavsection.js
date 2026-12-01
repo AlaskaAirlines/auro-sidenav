@@ -10,7 +10,33 @@ import styleSectionsCss from "./styles/style-sections.scss";
 import tokensCss from "./styles/tokens.scss";
 
 /**
- * The `auro-sidenavsection` element can be used to create an accordion of `auro-sidenavitems` within the `auro-sidenav`.
+ * A group of links in `auro-sidenav` that expands and collapses, built on `auro-accordion`.
+ *
+ * Key capabilities:
+ *
+ * - **Groups links**: Put `auro-sidenavitem` elements in the default slot and the section's heading in the `trigger` slot.
+ * - **Expands and collapses**: Activating the trigger shows or hides the links.
+ * - **Set up by the sidenav**: Inside `auro-sidenav`, each section gets a chevron and fills the width of the sidenav automatically.
+ *
+ * Example:
+ *
+ * ```html
+ * <auro-sidenav static>
+ *   <auro-sidenavsection>
+ *     <span slot="trigger">FAQ</span>
+ *     <auro-sidenavitem href="/content/travel-info/pets">Pet travel overview</auro-sidenavitem>
+ *   </auro-sidenavsection>
+ * </auro-sidenav>
+ * ```
+ *
+ * @summary An expandable group of links for `auro-sidenav`, built on `auro-accordion`.
+ *
+ * @cssprop --ds-auro-sidenavsection-border-color - Color of the border below each section.
+ * @cssprop --ds-auro-sidenavsection-icon-color - Color of the chevron icon in a section's trigger.
+ * @cssprop --ds-auro-sidenavsection-text-color - Color of the text in a section's trigger.
+ * @cssprop --ds-auro-sidenavsection-trigger-background-hover-color - Background color of a section's trigger when you hover over it.
+ * @cssprop --ds-auro-sidenavsection-trigger-border-color - Color of the border around a section's trigger, including when it has keyboard focus.
+ *
  * @customElement auro-sidenavsection
  *
  * Force a list of inherited auro-accordion properties to be hidden from the generated documentation.
@@ -23,12 +49,11 @@ export class AuroSideNavSection extends AuroAccordion {
   }
 
   /**
-   * This will register this element with the browser.
-   * @param {string} [name="auro-sidenavsection"] - The name of the element that you want to register.
+   * Registers the element with the browser under a tag name.
+   * @param {string} [name="auro-sidenavsection"] - The tag name to register the element under.
    *
    * @example
-   * AuroSideNavSection.register("custom-sidenavsection") // this will register this element to <custom-sidenavsection/>
-   *
+   * AuroSideNavSection.register("custom-sidenavsection"); // Registers the element as <custom-sidenavsection>.
    */
   static register(name = "auro-sidenavsection") {
     AuroLibraryRuntimeUtils.prototype.registerComponent(
