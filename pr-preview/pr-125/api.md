@@ -38,6 +38,12 @@ Example:
 | ariaLabel | Text that screen readers announce as the name of the navigation, such as "History of Alaska Airlines". Defaults to "Main".     |
 | heading   | The heading shown above the links. When the sidenav isn't `static`, it's also the button that expands and collapses the links. |
 
+### CSS shadow parts
+
+| Name           | Relevant when | Description                                                                                         |
+| -------------- | ------------- | --------------------------------------------------------------------------------------------------- |
+| accordion-root | `!static`     | The `auro-accordion` element that wraps the heading and the links, rendered unless `static` is set. |
+
 ### CSS custom properties
 
 | Name                         | Description                |
@@ -166,7 +172,8 @@ Key capabilities:
 
 - **Groups links**: Put `auro-sidenavitem` elements in the default slot and the section's heading in the `trigger` slot.
 - **Expands and collapses**: Activating the trigger shows or hides the links.
-- **Set up by the sidenav**: Inside `auro-sidenav`, each section gets a chevron and fills the width of the sidenav automatically.
+- **Fills its container**: The section always fills the width of its container.
+- **Shows a chevron in the sidenav**: Inside `auro-sidenav`, each section gets a chevron automatically.
 
 Example:
 
@@ -182,7 +189,6 @@ Example:
 | Properties | Attributes | Modifiers | Type    | Default | Description                                                         |
 | ---------- | ---------- | --------- | ------- | ------- | ------------------------------------------------------------------- |
 | expandUp   | expandup   |           | boolean |         | Reveals the expanded content above the trigger instead of below it. |
-|            | alignright |           | boolean |         | Aligns the trigger to the right edge of the accordion's container.  |
 
 ### Methods
 
