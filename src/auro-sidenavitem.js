@@ -28,6 +28,8 @@ import tokensCss from "./styles/tokens.scss";
  *
  * @summary A navigation link for `auro-sidenav` with automatic tiers and a selected state.
  *
+ * @attr {boolean} selected - Marks the item as the current one, shown with a colored left border and colored text. Inside `auro-sidenav`, clicking an item or pressing Enter on it moves `selected` to that item, unless the item has an `href`.
+ *
  * @cssprop --ds-auro-sidenavitem-border-bottom-color - Color of the border below each link.
  * @cssprop --ds-auro-sidenavitem-border-left-color - Color of the left border on the selected link.
  * @cssprop --ds-auro-sidenavitem-icon-color - Color of icons in a link.

@@ -16,7 +16,8 @@ import tokensCss from "./styles/tokens.scss";
  *
  * - **Groups links**: Put `auro-sidenavitem` elements in the default slot and the section's heading in the `trigger` slot.
  * - **Expands and collapses**: Activating the trigger shows or hides the links.
- * - **Set up by the sidenav**: Inside `auro-sidenav`, each section gets a chevron and fills the width of the sidenav automatically.
+ * - **Fills its container**: The section always fills the width of its container.
+ * - **Shows a chevron in the sidenav**: Inside `auro-sidenav`, each section gets a chevron automatically.
  *
  * Example:
  *
@@ -40,7 +41,7 @@ import tokensCss from "./styles/tokens.scss";
  * @customElement auro-sidenavsection
  *
  * Force a list of inherited auro-accordion properties to be hidden from the generated documentation.
- * @forcePrivate {'alignRight', 'chevron', 'disabled', 'emphasis', 'expanded', 'grouped', 'variant'}
+ * @forcePrivate {'alignRight', 'alignright', 'chevron', 'disabled', 'emphasis', 'expandUp', 'expandup', 'expanded', 'grouped', 'variant'}
  */
 export class AuroSideNavSection extends AuroAccordion {
   static get styles() {
