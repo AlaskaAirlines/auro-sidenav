@@ -180,7 +180,7 @@ export class AuroSideNav extends LitElement {
   }
 
   /**
-   * Gets the list of `auro-sidenavitem` elements in the sidenav. This must re-run whenever slotted items change.
+   * Finds the `auro-sidenavitem` elements in the sidenav and stores them for selection. This must re-run whenever slotted items change.
    * @private
    */
   initItems() {

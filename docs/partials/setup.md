@@ -2,7 +2,7 @@ By default, `auro-sidenav` collapses into an accordion. Add the `static` attribu
 script adds and removes `static` as the window resizes. To see it work, resize the window with the **Responsive**
 example in view.
 
-_This code example is a wrapper around the native `window.matchMedia`. Though Sidenav functions in SSR, this specific 
+_This code example is a wrapper around the native `window.matchMedia`. Though `auro-sidenav` functions in SSR, this specific 
 function has a dependency on the browser environment._
 
 ```javascript
