@@ -89,6 +89,8 @@ import useMediaQuery from '@mui/material/useMediaQuery';
     &lt;/auro-sidenav&gt;
   );
 }</code></pre>
+
+**Note:** In React 18, `static={false}` still turns `static` on, because React 18 sets props on custom elements as attributes and any `static` attribute counts. Use `static={isMediumScreen || undefined}` there. React 19 handles `false` correctly.
 <!-- AURO-GENERATED-CONTENT:END -->
 
 ## Examples
