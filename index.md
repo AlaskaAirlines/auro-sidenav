@@ -1,6 +1,6 @@
 <!--
  THIS PAGE'S CONTENT SHOULD BE KEPT MINIMAL.
- ONLY ADD EXAMPLES THAT ARE TRULY NECESSARY FOR THE INDEX PAGE — THE BASIC EXAMPLE IS USUALLY ENOUGH.
+ ONLY ADD EXAMPLES THAT ARE TRULY NECESSARY FOR THE INDEX PAGE. THE BASIC EXAMPLE IS USUALLY ENOUGH.
  ALL OTHER EXAMPLES SHOULD GO IN THE API DOCUMENTATION.
 -->
 
@@ -8,42 +8,39 @@
 
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=./../docs/partials/description.md) -->
 <!-- The below content is automatically added from ./../docs/partials/description.md -->
-`<auro-sidenav>` is a [HTML custom element](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_custom_elements) that provides users a way to create navigational interfaces on the left-hand side of a page to navigate to separate pages or different sections within the same page.
+`<auro-sidenav>` is an [HTML custom element](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_custom_elements) that lets people move between pages, or between sections of one page, from a navigation list at the side of a page.
 <!-- AURO-GENERATED-CONTENT:END -->
 
-## Use Cases
+## Use cases
 
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=./../docs/partials/useCases.md) -->
 <!-- The below content is automatically added from ./../docs/partials/useCases.md -->
-The `<auro-sidenav>` element should be used in situations where users may:
+Use `<auro-sidenav>` when people need to:
 
-* create in-page navigation for long content-heavy pages
-* provide navigation to related pages on a page
+* Move between sections of a long page.
+* Move between related pages, such as the pages of a policy or help center.
 <!-- AURO-GENERATED-CONTENT:END -->
 
-## Additional Information
+## Additional information
 
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=../docs/partials/readmeAddlInfo.md) -->
 <!-- The below content is automatically added from ../docs/partials/readmeAddlInfo.md -->
-When consuming the `auro-sidenav` you will be registering the `auro-sidenavitem` and `auro-sidenavsection` component as well as the `auro-sidenav` components to the DOM. These components will be necessary to create the navigation.
+Importing `auro-sidenav` also registers `auro-sidenavitem` and `auro-sidenavsection`. You need `auro-sidenav` and `auro-sidenavitem` to build the navigation, and add `auro-sidenavsection` to group links.
 
-The `auro-sidenavsection` is an extension of the `auro-accordion` can be used to create sections.
+Use `auro-sidenavitem`, an extension of `auro-hyperlink`, for each link, and set `href` and `target` as you would on a link. Use `auro-sidenavsection`, an extension of `auro-accordion`, to group links under a trigger.
 
-The `auro-sidenavitem` is an extension of the `auro-hyperlink` and used to create the navigational links in the `auro-sidenav`. You can use the expected `href` and `target` attributes to properly enable and style the links.
-
-Please refer to the below example to see how to use these components.
+The following example shows all three together.
 <!-- AURO-GENERATED-CONTENT:END -->
 
 ## Setup
 
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=../docs/partials/setup.md) -->
 <!-- The below content is automatically added from ../docs/partials/setup.md -->
-The `auro-sidenav` component is configured to remain in "mobile" (read: accordion dropdown) form until passed the
-`static` attribute. See the code example below for a vanilla JavaScript solution to add and remove this attribute
-automatically when resizing the browser window. To see this code in action, resize the window for the **Responsive**
-example farther down the page.
+By default, `auro-sidenav` collapses into an accordion. Add the `static` attribute to keep it open. The following
+script adds and removes `static` as the window resizes. To see it work, resize the window with the **Responsive**
+example in view.
 
-_This code example is a wrapper around the native `window.matchMedia`. Though Sidenav functions in SSR, this specific 
+_This code example is a wrapper around the native `window.matchMedia`. Though `auro-sidenav` functions in SSR, this specific 
 function has a dependency on the browser environment._
 
 <pre class="language-javascript"><code class="language-javascript">// This design token variable can be whatever/from wherever you want
@@ -67,8 +64,7 @@ const windowMediaMatcher = window.matchMedia(mediaQueryString);
 &#10;windowMediaMatcher.onchange = toggleSidenavCollapse;
 window.onload = toggleSidenavCollapse;</code></pre>
 
-**NOTE:** When using the above code outside of React or other frameworks, please place your script tag somewhere below
-the sidenav in your HTML.
+**Note:** When you use the script outside React or another framework, place the script tag below the sidenav in your HTML.
 
 <pre class="language-html"><code class="language-html">&lt;body&gt;
   &lt;auro-sidenav id="my-sidenav"&gt;...&lt;/auro-sidenav&gt;
@@ -78,7 +74,7 @@ the sidenav in your HTML.
   &lt;/script&gt;
 &lt;/body&gt;</code></pre>
 
-You may also leverage things like `useMediaQuery` from React MUI, or similar media query functions.
+You can also use a media query helper, such as `useMediaQuery` from React MUI.
 
 <pre class="language-javascript"><code class="language-javascript">import * as React from 'react';
 import useMediaQuery from '@mui/material/useMediaQuery';
@@ -86,15 +82,22 @@ import useMediaQuery from '@mui/material/useMediaQuery';
   const DESIGN_TOKEN_VARIABLE = '--ds-grid-breakpoint-md';
   const breakpointPx = getComputedStyle(document.documentElement).getPropertyValue(DESIGN_TOKEN_VARIABLE)
   const isMediumScreen = useMediaQuery(`(min-width: ${breakpointPx})`);
-&#10;  return &lt;auro-sidenav static={isMediumScreen}&gt;{`(min-width: ${breakpointPx}) matches: ${matches}`}&lt;/auro-sidenav&gt;;
+&#10;  return (
+    &lt;auro-sidenav static={isMediumScreen}&gt;
+      &lt;span slot="heading"&gt;Pet travel policies&lt;/span&gt;
+      &lt;auro-sidenavitem href="/content/travel-info/pets"&gt;Pet travel overview&lt;/auro-sidenavitem&gt;
+    &lt;/auro-sidenav&gt;
+  );
 }</code></pre>
+
+**Note:** In React 18, `static={false}` still turns `static` on, because React 18 sets props on custom elements as attributes and any `static` attribute counts. Use `static={isMediumScreen || undefined}` there. React 19 handles `false` correctly.
 <!-- AURO-GENERATED-CONTENT:END -->
 
-## Example(s)
+## Examples
 
 ### Basic
 
-The following example illustrates a common use case for the sidenav element that includes a navigation header, an accordion sub-nav action, as well as a link that will open to an external URL.
+The following example shows a heading, links, a collapsible section, and links that open in a new tab.
 
 <div class="exampleWrapper">
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=../apiExamples/basic.html) -->

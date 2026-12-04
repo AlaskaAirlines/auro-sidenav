@@ -3,45 +3,82 @@
 
 # auro-sidenav
 
-The `auro-sidenav` element provides users a way to create navigational interfaces on the left-hand
-side of a page to navigate to separate pages or different sections within the same page.
+A navigation list for the side of a page that links to other pages or to sections of the same page.
+
+Key capabilities:
+
+- **Collapses by default**: Without `static`, the heading becomes a button that expands and collapses the links.
+- **Stays open**: Add `static` to keep the links visible at all times.
+- **Groups links**: Place `auro-sidenavsection` elements inside to group `auro-sidenavitem` links under a trigger.
+
+Example:
+
+<pre class="language-html"><code class="language-html">&lt;auro-sidenav static&gt;
+  &lt;span slot="heading"&gt;Pet travel policies&lt;/span&gt;
+  &lt;auro-sidenavitem href="/content/travel-info/pets"&gt;Pet travel overview&lt;/auro-sidenavitem&gt;
+&lt;/auro-sidenav&gt;</code></pre>
 
 ### Properties and attributes
 
-| Properties | Attributes | Modifiers | Type    | Default | Description                                                                    |
-| ---------- | ---------- | --------- | ------- | ------- | ------------------------------------------------------------------------------ |
-| static     | static     |           | boolean |         | When applied, the sidenav will expand to an open state and can't be collapsed. |
+| Properties | Attributes | Modifiers | Type    | Default | Description                                                                                                                     |
+| ---------- | ---------- | --------- | ------- | ------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| static     | static     |           | boolean |         | Keeps the sidenav open so it can't be collapsed. Without it, the heading becomes a button that expands and collapses the links. |
 
 ### Methods
 
-| Name     | Parameters                                                           | Return | Description                                       |
-| -------- | -------------------------------------------------------------------- | ------ | ------------------------------------------------- |
-| register | `name` (string) - The name of the element that you want to register. |        | This will register this element with the browser. |
+| Name     | Parameters                                                    | Return | Description                                              |
+| -------- | ------------------------------------------------------------- | ------ | -------------------------------------------------------- |
+| register | `name` (string) - The tag name to register the element under. |        | Registers the element with the browser under a tag name. |
 
 ### Slots
 
-| Name      | Description                                                                                         |
-| --------- | --------------------------------------------------------------------------------------------------- |
-| (default) | Default slot of the sidenav. Please construct using `auro-sidenavitems` and `auro-sidenavsections`. |
-| ariaLabel | Defines what to use as the `aria-label` of the sidenav.                                             |
-| heading   | Defines what to use as the header of the sidenav.                                                   |
+| Name      | Description                                                                                                                    |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| (default) | The navigation links and sections, built with `auro-sidenavitem` and `auro-sidenavsection` elements.                           |
+| ariaLabel | Text that screen readers announce as the name of the navigation, such as "History of Alaska Airlines". Defaults to "Main".     |
+| heading   | The heading shown above the links. When the sidenav isn't `static`, it's also the button that expands and collapses the links. |
+
+### CSS shadow parts
+
+| Name           | Relevant when | Description                                                                                         |
+| -------------- | ------------- | --------------------------------------------------------------------------------------------------- |
+| accordion-root | `!static`     | The `auro-accordion` element that wraps the heading and the links, rendered unless `static` is set. |
+
+### CSS custom properties
+
+| Name                         | Description                |
+| ---------------------------- | -------------------------- |
+| --ds-auro-sidenav-text-color | Color of the sidenav text. |
 
 # auro-sidenavitem
 
-The `auro-sidenavitem` element can be used to create a link within the `auro-sidenav`.
+A navigation link for use inside `auro-sidenav`, built on `auro-hyperlink`.
+
+Key capabilities:
+
+- **Links to a page**: Set `href` and `target` as you would on a link.
+- **Marks the current item**: Add `selected` to show the item as the current one.
+- **Styles itself by level**: Inside `auro-sidenav`, the sidenav sets each item's tier, so nested items are styled as children.
+
+Example:
+
+<pre class="language-html"><code class="language-html">&lt;auro-sidenav static&gt;
+  &lt;auro-sidenavitem href="/content/travel-info/pets"&gt;Pet travel overview&lt;/auro-sidenavitem&gt;
+&lt;/auro-sidenav&gt;</code></pre>
 
 ### Properties and attributes
 
-| Properties | Attributes | Modifiers | Type   | Default | Category | Description                                                                                                                                                                                                                                                                                                                                                                                                           |
-| ---------- | ---------- | --------- | ------ | ------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| href       | href       |           | string |         | behavior | Sets the address the link goes to, such as `/trips` or `https://www.alaskaair.com` (the link's `href`). Without a usable `href`, a standard or `nav` link without a `role` shows its content as plain text, and a `cta` link renders as a button.<br><br>Security: a `javascript:`, `data:`, or `vbscript:` address could run code, so the link drops it, but don't pass untrusted input as `href`.                   |
-| target     | target     |           | string |         | behavior | Sets where the linked page opens, such as `_blank` for a new tab or `_self` for the current tab (the link's `target`). When the link has a usable `href`, `_blank` also adds an icon after the content: a new-window icon for links to the same site, or an external-link icon for other sites. Links count as another site unless the hostname matches exactly, so `www.` and other subdomains count as other sites. |
+| Properties | Attributes | Modifiers | Type    | Default | Category | Description                                                                                                                                                                                                                                                                                                                                                                                                           |
+| ---------- | ---------- | --------- | ------- | ------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| href       | href       |           | string  |         | behavior | Sets the address the link goes to, such as `/trips` or `https://www.alaskaair.com` (the link's `href`). Without a usable `href`, a standard or `nav` link without a `role` shows its content as plain text, and a `cta` link renders as a button.<br><br>Security: a `javascript:`, `data:`, or `vbscript:` address could run code, so the link drops it, but don't pass untrusted input as `href`.                   |
+| target     | target     |           | string  |         | behavior | Sets where the linked page opens, such as `_blank` for a new tab or `_self` for the current tab (the link's `target`). When the link has a usable `href`, `_blank` also adds an icon after the content: a new-window icon for links to the same site, or an external-link icon for other sites. Links count as another site unless the hostname matches exactly, so `www.` and other subdomains count as other sites. |
+|            | selected   |           | boolean |         |          | Marks the item as the current one, shown with a colored left border and colored text. Inside `auro-sidenav`, clicking an item or pressing Enter on it moves `selected` to that item, unless the item has an `href`.                                                                                                                                                                                                   |
 
 ### Methods
 
-| Name     | Parameters                                                           | Return | Description                                       |
-| -------- | -------------------------------------------------------------------- | ------ | ------------------------------------------------- |
-| register | `name` (string) - The name of the element that you want to register. |        | This will register this element with the browser. |
+| Name     | Parameters                                                    | Return | Description                                              |
+| -------- | ------------------------------------------------------------- | ------ | -------------------------------------------------------- |
+| register | `name` (string) - The tag name to register the element under. |        | Registers the element with the browser under a tag name. |
 
 ### Slots
 
@@ -60,6 +97,9 @@ The `auro-sidenavitem` element can be used to create a link within the `auro-sid
 
 | Name                                                    | Relevant when    | Description                                                                              |
 | ------------------------------------------------------- | ---------------- | ---------------------------------------------------------------------------------------- |
+| --ds-auro-sidenavitem-border-bottom-color               |                  | Color of the border below each link.                                                     |
+| --ds-auro-sidenavitem-border-left-color                 |                  | Color of the left border on the selected link.                                           |
+| --ds-auro-sidenavitem-icon-color                        |                  | Color of icons in a link.                                                                |
 | --ds-auro-hyperlink-default-color-default               | `type !== 'cta'` | Text color of the link in its default state on light backgrounds.                        |
 | --ds-auro-hyperlink-default-color-inverse               | `type !== 'cta'` | Text color of the link in its default state on dark backgrounds.                         |
 | --ds-auro-hyperlink-default-container-color-default     | `type !== 'cta'` | Background color of the link in its default state on light backgrounds.                  |
@@ -127,22 +167,31 @@ The `auro-sidenavitem` element can be used to create a link within the `auro-sid
 
 # auro-sidenavsection
 
-The `auro-sidenavsection` element can be used to create an accordion of `auro-sidenavitems` within the `auro-sidenav`.
+A group of links in `auro-sidenav` that expands and collapses, built on `auro-accordion`.
 
-### Properties and attributes
+Key capabilities:
 
-| Properties | Attributes | Modifiers | Type    | Default | Description                                                         |
-| ---------- | ---------- | --------- | ------- | ------- | ------------------------------------------------------------------- |
-| expandUp   | expandup   |           | boolean |         | Reveals the expanded content above the trigger instead of below it. |
-|            | alignright |           | boolean |         | Aligns the trigger to the right edge of the accordion's container.  |
+- **Groups links**: Put `auro-sidenavitem` elements in the default slot and the section's heading in the `trigger` slot.
+- **Expands and collapses**: Activating the trigger shows or hides the links.
+- **Fills its container**: The section always fills the width of its container.
+- **Shows a chevron in the sidenav**: Inside `auro-sidenav`, each section gets a chevron automatically.
+
+Example:
+
+<pre class="language-html"><code class="language-html">&lt;auro-sidenav static&gt;
+  &lt;auro-sidenavsection&gt;
+    &lt;span slot="trigger"&gt;FAQ&lt;/span&gt;
+    &lt;auro-sidenavitem href="/content/travel-info/pets"&gt;Pet travel overview&lt;/auro-sidenavitem&gt;
+  &lt;/auro-sidenavsection&gt;
+&lt;/auro-sidenav&gt;</code></pre>
 
 ### Methods
 
-| Name     | Parameters                                                           | Return | Description                                                                                                                                       |
-| -------- | -------------------------------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| focus    | None                                                                 |        | Moves keyboard focus to the accordion's trigger (the header that expands/collapses the accordion).                                                |
-| register | `name` (string) - The name of the element that you want to register. |        | This will register this element with the browser.                                                                                                 |
-| toggle   | None                                                                 |        | Expands the accordion if it's collapsed, or collapses it if it's expanded, and fires `toggleExpanded`. Works even when the accordion is disabled. |
+| Name     | Parameters                                                    | Return | Description                                                                                                                                       |
+| -------- | ------------------------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| focus    | None                                                          |        | Moves keyboard focus to the accordion's trigger (the header that expands/collapses the accordion).                                                |
+| register | `name` (string) - The tag name to register the element under. |        | Registers the element with the browser under a tag name.                                                                                          |
+| toggle   | None                                                          |        | Expands the accordion if it's collapsed, or collapses it if it's expanded, and fires `toggleExpanded`. Works even when the accordion is disabled. |
 
 ### Events
 
@@ -170,18 +219,68 @@ The `auro-sidenavsection` element can be used to create an accordion of `auro-si
 
 ### CSS custom properties
 
-| Name                                     | Description                                                                                       |
-| ---------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| --ds-auro-accordion-content-border-color | Color of the left border beside the expanded content. Applies only when `emphasis` is set.        |
-| --ds-auro-accordion-group-border-color   | Color of the divider below each accordion in a group. Applies only inside `auro-accordion-group`. |
-| --ds-auro-accordion-trigger-border-color | Color of the trigger's border, including the ring shown when the trigger has keyboard focus.      |
-| --ds-auro-accordion-trigger-color        | Color of the trigger text.                                                                        |
-| --ds-auro-accordion-trigger-icon-color   | Color of the chevron icon.                                                                        |
+| Name                                                    | Description                                                                                       |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| --ds-auro-sidenavsection-border-color                   | Color of the border below each section.                                                           |
+| --ds-auro-sidenavsection-icon-color                     | Color of the chevron icon in a section's trigger.                                                 |
+| --ds-auro-sidenavsection-text-color                     | Color of the text in a section's trigger.                                                         |
+| --ds-auro-sidenavsection-trigger-background-hover-color | Background color of a section's trigger when you hover over it.                                   |
+| --ds-auro-sidenavsection-trigger-border-color           | Color of the border around a section's trigger, including when it has keyboard focus.             |
+| --ds-auro-accordion-content-border-color                | Color of the left border beside the expanded content. Applies only when `emphasis` is set.        |
+| --ds-auro-accordion-group-border-color                  | Color of the divider below each accordion in a group. Applies only inside `auro-accordion-group`. |
+| --ds-auro-accordion-trigger-border-color                | Color of the trigger's border, including the ring shown when the trigger has keyboard focus.      |
+| --ds-auro-accordion-trigger-color                       | Color of the trigger text.                                                                        |
+| --ds-auro-accordion-trigger-icon-color                  | Color of the chevron icon.                                                                        |
 <!-- AURO-GENERATED-CONTENT:END -->
 
-## Sidenav Item
+## Basic
 
-The `<auro-sidenavitem>` element is an [extension](https://lit.dev/docs/components/defining/) of `<auro-hyperlink>` element. All of the [auro-hyperlink API](https://auro.alaskaair.com/components/auro/hyperlink/api) are therefore exposed through the `auro-sidenavitem`.
+<div class="exampleWrapper">
+<!-- AURO-GENERATED-CONTENT:START (FILE:src=./../apiExamples/basic.html) -->
+<!-- The below content is automatically added from ./../apiExamples/basic.html -->
+<auro-sidenav static>
+<span slot="heading">Pet travel policies</span>
+<auro-sidenavitem href="/content/travel-info/pets">Pet travel overview</auro-sidenavitem>
+<auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/pets-in-cabin">Pets in cabin</auro-sidenavitem>
+<auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/pets-in-baggage-compartment">Pets in baggage compartment</auro-sidenavitem>
+<auro-sidenavitem href="/content/travel-info/policies/pets-traveling-hawaii">Traveling to Hawaii</auro-sidenavitem>
+<auro-sidenavitem href="/content/travel-info/policies/pets-traveling-international" target="_blank">International travel with pets</auro-sidenavitem>
+<auro-sidenavsection>
+<span slot="trigger">FAQ</span>
+<auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/banfield-qa#safe-to-fly">Is it safe to fly with my pet?</auro-sidenavitem>
+<auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/banfield-qa#certain-breeds-prohibited">Why are certain breeds prohibited from flying in the cargo compartment?</auro-sidenavitem>
+<auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/banfield-qa#dog-info" target="_blank">Dogs</auro-sidenavitem>
+<auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/banfield-qa#cat-info" target="_blank">Cats</auro-sidenavitem>
+</auro-sidenavsection>
+</auro-sidenav>
+<!-- AURO-GENERATED-CONTENT:END -->
+</div>
+<auro-accordion alignRight>
+<span slot="trigger">See code</span>
+<!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/basic.html) -->
+<!-- The below code snippet is automatically added from ./../apiExamples/basic.html -->
+
+<pre class="language-html"><code class="language-html">&lt;auro-sidenav static&gt;
+  &lt;span slot="heading"&gt;Pet travel policies&lt;/span&gt;
+  &lt;auro-sidenavitem href="/content/travel-info/pets"&gt;Pet travel overview&lt;/auro-sidenavitem&gt;
+  &lt;auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/pets-in-cabin"&gt;Pets in cabin&lt;/auro-sidenavitem&gt;
+  &lt;auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/pets-in-baggage-compartment"&gt;Pets in baggage compartment&lt;/auro-sidenavitem&gt;
+  &lt;auro-sidenavitem href="/content/travel-info/policies/pets-traveling-hawaii"&gt;Traveling to Hawaii&lt;/auro-sidenavitem&gt;
+  &lt;auro-sidenavitem href="/content/travel-info/policies/pets-traveling-international" target="_blank"&gt;International travel with pets&lt;/auro-sidenavitem&gt;
+  &lt;auro-sidenavsection&gt;
+    &lt;span slot="trigger"&gt;FAQ&lt;/span&gt;
+    &lt;auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/banfield-qa#safe-to-fly"&gt;Is it safe to fly with my pet?&lt;/auro-sidenavitem&gt;
+    &lt;auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/banfield-qa#certain-breeds-prohibited"&gt;Why are certain breeds prohibited from flying in the cargo compartment?&lt;/auro-sidenavitem&gt;
+    &lt;auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/banfield-qa#dog-info" target="_blank"&gt;Dogs&lt;/auro-sidenavitem&gt;
+    &lt;auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/banfield-qa#cat-info" target="_blank"&gt;Cats&lt;/auro-sidenavitem&gt;
+  &lt;/auro-sidenavsection&gt;
+&lt;/auro-sidenav&gt;</code></pre>
+<!-- AURO-GENERATED-CONTENT:END -->
+</auro-accordion>
+
+## Sidenav item
+
+The `<auro-sidenavitem>` element is an [extension](https://lit.dev/docs/components/defining/) of `<auro-hyperlink>`. Use the `href` and `target` attributes, described in the [auro-hyperlink API](https://auro.alaskaair.com/components/auro/hyperlink/api), to set where an item links to and where it opens. The sidenav styles its items itself, and the other `auro-hyperlink` options, such as `variant` and `size`, are hidden from the API table.
 
 <div class="exampleWrapper">
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=../apiExamples/sidenavitem.html) -->
@@ -210,13 +309,11 @@ The `<auro-sidenavitem>` element is an [extension](https://lit.dev/docs/componen
 <!-- AURO-GENERATED-CONTENT:END -->
 </auro-accordion>
 
-## Sidenav Section
+## Sidenav section
 
-The `<auro-sidenav>` element uses `<auro-sidenavsection>` elements to create sections and layers in the navigation. The `<auro-sidenavsection>` element is an extension of the `<auro-accordion>` element, you will need to supply a `trigger` slot for its children as well as the `<auro-sidenavitem>` elements. The `<auro-sidenav>` element will automatically apply the `chevron` and `fluid` attributes to the `<auro-sidenavsection>` elements.
+The `<auro-sidenav>` element uses `<auro-sidenavsection>` elements to create sections and levels in the navigation. An `<auro-sidenavsection>` extends `<auro-accordion>`. Put its heading in the `trigger` slot and its `<auro-sidenavitem>` links in the default slot. The sidenav sets up each section's chevron and layout, and styles nested `<auro-sidenavitem>` links as tiers.
 
-The `<auro-sidenavitem>` elements will automatically be styled as tiered children in the `<auro-sidenav>` element.
-
-Please [refer to the auro-accordion documentation](https://auro.alaskaair.com/components/auro/accordion/api) if you wish to use any of its additional attributes or functionality.
+For more options, see the [auro-accordion documentation](https://auro.alaskaair.com/components/auro/accordion/api).
 
 <div class="exampleWrapper">
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=../apiExamples/sidenavsection.html) -->
@@ -267,18 +364,18 @@ Please [refer to the auro-accordion documentation](https://auro.alaskaair.com/co
 <!-- AURO-GENERATED-CONTENT:END -->
 </auro-accordion>
 
-## Property & Attribute Examples
+## Property and attribute examples
 
 ### Selected
 
-The `<auro-sidenav>` element supports using the `selected` attribute on `<auro-sidenavitem>` element to designate an item as active.
+Add `selected` to an `<auro-sidenavitem>` to mark it as the current item. When someone clicks an item or presses Enter on it, the sidenav moves `selected` to that item, unless the item has an `href`.
 
 <div class="exampleWrapper">
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=../apiExamples/selected.html) -->
 <!-- The below content is automatically added from ../apiExamples/selected.html -->
 <auro-sidenav static>
-<span slot="heading">Favorite In-Flight Meal</span>
-<auro-sidenavitem>Signature Fruit & Cheese Platter</auro-sidenavitem>
+<span slot="heading">Favorite in-flight meal</span>
+<auro-sidenavitem>Signature Fruit and Cheese Platter</auro-sidenavitem>
 <auro-sidenavitem selected>The Jetsetter's Jam Sandwich</auro-sidenavitem>
 <auro-sidenavitem>Northwest Deli Picnic Pack</auro-sidenavitem>
 <auro-sidenavitem>Mediterranean Tapas Picnic Pack</auro-sidenavitem>
@@ -292,8 +389,8 @@ The `<auro-sidenav>` element supports using the `selected` attribute on `<auro-s
 <!-- The below code snippet is automatically added from ../apiExamples/selected.html -->
 
 <pre class="language-html"><code class="language-html">&lt;auro-sidenav static&gt;
-  &lt;span slot="heading"&gt;Favorite In-Flight Meal&lt;/span&gt;
-  &lt;auro-sidenavitem&gt;Signature Fruit &amp; Cheese Platter&lt;/auro-sidenavitem&gt;
+  &lt;span slot="heading"&gt;Favorite in-flight meal&lt;/span&gt;
+  &lt;auro-sidenavitem&gt;Signature Fruit and Cheese Platter&lt;/auro-sidenavitem&gt;
   &lt;auro-sidenavitem selected&gt;The Jetsetter's Jam Sandwich&lt;/auro-sidenavitem&gt;
   &lt;auro-sidenavitem&gt;Northwest Deli Picnic Pack&lt;/auro-sidenavitem&gt;
   &lt;auro-sidenavitem&gt;Mediterranean Tapas Picnic Pack&lt;/auro-sidenavitem&gt;
@@ -304,13 +401,13 @@ The `<auro-sidenav>` element supports using the `selected` attribute on `<auro-s
 
 ### Static
 
-The `<auro-sidenav>` element uses the attribute `static` to toggle on/off accordion functionality with the navigation header. This can be both static and dynamic. Look at the "Set Up" section on the component landing page for more information on dynamic usage.
+Add `static` to keep the sidenav open at all times. Without it, the heading becomes a button that expands and collapses the links. To switch between the two as the window resizes, see Setup on the component landing page.
 
 <div class="exampleWrapper">
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=../apiExamples/static.html) -->
 <!-- The below content is automatically added from ../apiExamples/static.html -->
 <auro-sidenav static>
-<span slot="heading">Collapsible side navigation (click to toggle)</span>
+<span slot="heading">Side navigation that stays open</span>
 <auro-sidenavitem href="/content/travel-info/pets">Pet travel overview</auro-sidenavitem>
 <auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/pets-in-cabin">Pets in cabin</auro-sidenavitem>
 <auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/pets-in-baggage-compartment">Pets in baggage compartment</auro-sidenavitem>
@@ -325,7 +422,7 @@ The `<auro-sidenav>` element uses the attribute `static` to toggle on/off accord
 <!-- The below code snippet is automatically added from ../apiExamples/static.html -->
 
 <pre class="language-html"><code class="language-html">&lt;auro-sidenav static&gt;
-    &lt;span slot="heading"&gt;Collapsible side navigation (click to toggle)&lt;/span&gt;
+    &lt;span slot="heading"&gt;Side navigation that stays open&lt;/span&gt;
     &lt;auro-sidenavitem href="/content/travel-info/pets"&gt;Pet travel overview&lt;/auro-sidenavitem&gt;
     &lt;auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/pets-in-cabin"&gt;Pets in cabin&lt;/auro-sidenavitem&gt;
     &lt;auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/pets-in-baggage-compartment"&gt;Pets in baggage compartment&lt;/auro-sidenavitem&gt;
@@ -335,13 +432,11 @@ The `<auro-sidenav>` element uses the attribute `static` to toggle on/off accord
 <!-- AURO-GENERATED-CONTENT:END -->
 </auro-accordion>
 
-## Slot Examples
+## Slot examples
 
-### Aria Label
+### Aria label
 
-The `ariaLabel` slot defines what to use as the aria-label of the sidenav.
-
-**Note:** Do not use the `aria-label` attribute on the `auro-sidenav` element itself. This will be ignored in favor of the `ariaLabel` slot.
+Use the `ariaLabel` slot to name the navigation for screen reader users, such as "History of Alaska Airlines". Without it, the sidenav is named "Main". Don't set `aria-label` on the element, because the sidenav replaces it.
 
 <div class="exampleWrapper">
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=../apiExamples/aria-label.html) -->
@@ -370,7 +465,7 @@ The `ariaLabel` slot defines what to use as the aria-label of the sidenav.
 
 ### Heading
 
-The `heading` slot defines what to use as the header of the sidenav.
+The `heading` slot holds the heading shown above the links. When the sidenav isn't `static`, it's also the button that expands and collapses the links.
 
 <div class="exampleWrapper">
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=../apiExamples/heading.html) -->
@@ -397,21 +492,17 @@ The `heading` slot defines what to use as the header of the sidenav.
 <!-- AURO-GENERATED-CONTENT:END -->
 </auro-accordion>
 
-## CSS Shadow Part Examples
-
-<!-- Add all CSS Shadow Part examples here, remove section if none exist -->
-
-## Common Usage Patterns & Functional Examples
+## Common usage patterns
 
 ### Responsive
 
-The following example is a responsive sidenav that will trigger the `static` attribute on window resize.
+The following example adds `static` when the window is wide enough and removes it when the window is narrower, using the script from Setup.
 
 <div class="exampleWrapper">
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=./../apiExamples/responsive.html) -->
 <!-- The below content is automatically added from ./../apiExamples/responsive.html -->
 <auro-sidenav id="collapsible-example">
-<span slot="heading">Responsive Sidenav</span>
+<span slot="heading">Responsive sidenav</span>
 <auro-sidenavitem href="/content/about-us/history">Historical overview</auro-sidenavitem>
 <auro-sidenavitem href="/content/about-us/history/history-by-decade">History by decade</auro-sidenavitem>
 <auro-sidenavitem href="/content/about-us/history/pioneers">Alaska Airlines pioneers</auro-sidenavitem>
@@ -424,7 +515,7 @@ The following example is a responsive sidenav that will trigger the `static` att
 <!-- The below code snippet is automatically added from ./../apiExamples/responsive.html -->
 
 <pre class="language-html"><code class="language-html">&lt;auro-sidenav id="collapsible-example"&gt;
-  &lt;span slot="heading"&gt;Responsive Sidenav&lt;/span&gt;
+  &lt;span slot="heading"&gt;Responsive sidenav&lt;/span&gt;
   &lt;auro-sidenavitem href="/content/about-us/history"&gt;Historical overview&lt;/auro-sidenavitem&gt;
   &lt;auro-sidenavitem href="/content/about-us/history/history-by-decade"&gt;History by decade&lt;/auro-sidenavitem&gt;
   &lt;auro-sidenavitem href="/content/about-us/history/pioneers"&gt;Alaska Airlines pioneers&lt;/auro-sidenavitem&gt;
@@ -432,9 +523,9 @@ The following example is a responsive sidenav that will trigger the `static` att
 <!-- AURO-GENERATED-CONTENT:END -->
 </auro-accordion>
 
-## Restyle Component with CSS Variables
+## Restyle with CSS custom properties
 
-The component may be restyled by changing the values of the following token(s).
+Restyle the component by changing the values of the following tokens.
 
 <!-- Remove section if component does not have any component specific tokens -->
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../src/styles/tokens.scss) -->

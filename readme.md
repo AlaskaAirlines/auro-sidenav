@@ -21,27 +21,25 @@ The following sections are editable by making changes to the following files:
 
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=./docs/partials/description.md) -->
 <!-- The below content is automatically added from ./docs/partials/description.md -->
-`<auro-sidenav>` is a [HTML custom element](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_custom_elements) that provides users a way to create navigational interfaces on the left-hand side of a page to navigate to separate pages or different sections within the same page.
+`<auro-sidenav>` is an [HTML custom element](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_custom_elements) that lets people move between pages, or between sections of one page, from a navigation list at the side of a page.
 <!-- AURO-GENERATED-CONTENT:END -->
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=./docs/partials/readmeAddlInfo.md) -->
 <!-- The below content is automatically added from ./docs/partials/readmeAddlInfo.md -->
-When consuming the `auro-sidenav` you will be registering the `auro-sidenavitem` and `auro-sidenavsection` component as well as the `auro-sidenav` components to the DOM. These components will be necessary to create the navigation.
+Importing `auro-sidenav` also registers `auro-sidenavitem` and `auro-sidenavsection`. You need `auro-sidenav` and `auro-sidenavitem` to build the navigation, and add `auro-sidenavsection` to group links.
 
-The `auro-sidenavsection` is an extension of the `auro-accordion` can be used to create sections.
+Use `auro-sidenavitem`, an extension of `auro-hyperlink`, for each link, and set `href` and `target` as you would on a link. Use `auro-sidenavsection`, an extension of `auro-accordion`, to group links under a trigger.
 
-The `auro-sidenavitem` is an extension of the `auro-hyperlink` and used to create the navigational links in the `auro-sidenav`. You can use the expected `href` and `target` attributes to properly enable and style the links.
-
-Please refer to the below example to see how to use these components.
+The following example shows all three together.
 <!-- AURO-GENERATED-CONTENT:END -->
 
 ## Use cases
 
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=./docs/partials/useCases.md) -->
 <!-- The below content is automatically added from ./docs/partials/useCases.md -->
-The `<auro-sidenav>` element should be used in situations where users may:
+Use `<auro-sidenav>` when people need to:
 
-* create in-page navigation for long content-heavy pages
-* provide navigation to related pages on a page
+* Move between sections of a long page.
+* Move between related pages, such as the pages of a policy or help center.
 <!-- AURO-GENERATED-CONTENT:END -->
 
 ## Install
@@ -114,12 +112,13 @@ To do this, import only the component class and call the `register(name)` method
 <!-- The below content is automatically added from ./docs/partials/customRegistration.md -->
 
 <pre class="language-js"><code class="language-js">// Import the class only
-import { AuroSideNav, AuroSideNavItem } from '@aurodesignsystem/auro-sidenav/class';
+import { AuroSideNav, AuroSideNavItem, AuroSideNavSection } from '@aurodesignsystem/auro-sidenav/class';
 &#10;// Register with a custom name if desired
 AuroSideNav.register('custom-sidenav');
-AuroSideNavItem.register('custom-sidenavitem');</code></pre>
+AuroSideNavItem.register('custom-sidenavitem');
+AuroSideNavSection.register('custom-sidenavsection');</code></pre>
 
-This will create a new custom element `<custom-sidenav>` and `<custom-sidenavitem>` that behaves exactly like `<auro-sidenav>` and `<auro-sidenavitem>`, allowing both to coexist on the same page without interfering with each other.
+These calls create `<custom-sidenav>`, `<custom-sidenavitem>`, and `<custom-sidenavsection>`, which can sit on the same page as `<auro-sidenav>`, `<auro-sidenavitem>`, and `<auro-sidenavsection>`. A renamed item doesn't currently become selected when someone clicks it or presses Enter on it. The sidenav only selects `auro-sidenavitem` elements.
 <!-- AURO-GENERATED-CONTENT:END -->
 <div class="exampleWrapper exampleWrapper--flex">
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=./apiExamples/custom.html) -->
