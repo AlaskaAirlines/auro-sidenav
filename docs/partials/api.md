@@ -1,9 +1,24 @@
 <!-- AURO-GENERATED-CONTENT:START (FILE:src=./../docs/api.md) -->
 <!-- AURO-GENERATED-CONTENT:END -->
 
-## Sidenav Item
+## Basic
 
-The `<auro-sidenavitem>` element is an [extension](https://lit.dev/docs/components/defining/) of `<auro-hyperlink>` element. All of the [auro-hyperlink API](https://auro.alaskaair.com/components/auro/hyperlink/api) are therefore exposed through the `auro-sidenavitem`.
+<div class="exampleWrapper">
+  <!-- AURO-GENERATED-CONTENT:START (FILE:src=./../apiExamples/basic.html) -->
+  <!-- AURO-GENERATED-CONTENT:END -->
+</div>
+
+<auro-accordion alignRight>
+  <span slot="trigger">See code</span>
+
+<!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/basic.html) -->
+<!-- AURO-GENERATED-CONTENT:END -->
+
+</auro-accordion>
+
+## Sidenav item
+
+The `<auro-sidenavitem>` element is an [extension](https://lit.dev/docs/components/defining/) of `<auro-hyperlink>`. Use the `href` and `target` attributes, described in the [auro-hyperlink API](https://auro.alaskaair.com/components/auro/hyperlink/api), to set where an item links to and where it opens. The sidenav styles its items itself, and the other `auro-hyperlink` options, such as `variant` and `size`, are hidden from the API table.
 
 <div class="exampleWrapper">
   <!-- AURO-GENERATED-CONTENT:START (FILE:src=../apiExamples/sidenavitem.html) -->
@@ -18,13 +33,11 @@ The `<auro-sidenavitem>` element is an [extension](https://lit.dev/docs/componen
 
 </auro-accordion>
 
-## Sidenav Section
+## Sidenav section
 
-The `<auro-sidenav>` element uses `<auro-sidenavsection>` elements to create sections and layers in the navigation. The `<auro-sidenavsection>` element is an extension of the `<auro-accordion>` element, you will need to supply a `trigger` slot for its children as well as the `<auro-sidenavitem>` elements. The `<auro-sidenav>` element will automatically apply the `chevron` and `fluid` attributes to the `<auro-sidenavsection>` elements.
+The `<auro-sidenav>` element uses `<auro-sidenavsection>` elements to create sections and levels in the navigation. An `<auro-sidenavsection>` extends `<auro-accordion>`. Put its heading in the `trigger` slot and its `<auro-sidenavitem>` links in the default slot. The sidenav sets up each section's chevron and layout, and styles nested `<auro-sidenavitem>` links as tiers.
 
-The `<auro-sidenavitem>` elements will automatically be styled as tiered children in the `<auro-sidenav>` element.
-
-Please [refer to the auro-accordion documentation](https://auro.alaskaair.com/components/auro/accordion/api) if you wish to use any of its additional attributes or functionality.
+For more options, see the [auro-accordion documentation](https://auro.alaskaair.com/components/auro/accordion/api).
 
 <div class="exampleWrapper">
   <!-- AURO-GENERATED-CONTENT:START (FILE:src=../apiExamples/sidenavsection.html) -->
@@ -40,11 +53,11 @@ Please [refer to the auro-accordion documentation](https://auro.alaskaair.com/co
 </auro-accordion>
 
 
-## Property & Attribute Examples
+## Property and attribute examples
 
 ### Selected
 
-The `<auro-sidenav>` element supports using the `selected` attribute on `<auro-sidenavitem>` element to designate an item as active.
+Add `selected` to an `<auro-sidenavitem>` to mark it as the current item. When someone clicks an item or presses Enter on it, the sidenav moves `selected` to that item, unless the item has an `href`.
 
 <div class="exampleWrapper">
   <!-- AURO-GENERATED-CONTENT:START (FILE:src=../apiExamples/selected.html) -->
@@ -60,7 +73,7 @@ The `<auro-sidenav>` element supports using the `selected` attribute on `<auro-s
 
 ### Static
 
-The `<auro-sidenav>` element uses the attribute `static` to toggle on/off accordion functionality with the navigation header. This can be both static and dynamic. Look at the "Set Up" section on the component landing page for more information on dynamic usage.
+Add `static` to keep the sidenav open at all times. Without it, the heading becomes a button that expands and collapses the links. To switch between the two as the window resizes, see Setup on the component landing page.
 
 <div class="exampleWrapper">
   <!-- AURO-GENERATED-CONTENT:START (FILE:src=../apiExamples/static.html) -->
@@ -74,13 +87,11 @@ The `<auro-sidenav>` element uses the attribute `static` to toggle on/off accord
 
 </auro-accordion>
 
-## Slot Examples
+## Slot examples
 
-### Aria Label
+### Aria label
 
-The `ariaLabel` slot defines what to use as the aria-label of the sidenav.
-
-**Note:** Do not use the `aria-label` attribute on the `auro-sidenav` element itself. This will be ignored in favor of the `ariaLabel` slot.
+Use the `ariaLabel` slot to name the navigation for screen reader users, such as "History of Alaska Airlines". Without it, the sidenav is named "Main". Don't set `aria-label` on the element, because the sidenav replaces it.
 
 <div class="exampleWrapper">
   <!-- AURO-GENERATED-CONTENT:START (FILE:src=../apiExamples/aria-label.html) -->
@@ -96,7 +107,7 @@ The `ariaLabel` slot defines what to use as the aria-label of the sidenav.
 
 ### Heading
 
-The `heading` slot defines what to use as the header of the sidenav.
+The `heading` slot holds the heading shown above the links. When the sidenav isn't `static`, it's also the button that expands and collapses the links.
 
 <div class="exampleWrapper">
   <!-- AURO-GENERATED-CONTENT:START (FILE:src=../apiExamples/heading.html) -->
@@ -110,15 +121,11 @@ The `heading` slot defines what to use as the header of the sidenav.
 
 </auro-accordion>
 
-## CSS Shadow Part Examples
-
-<!-- Add all CSS Shadow Part examples here, remove section if none exist -->
-
-## Common Usage Patterns & Functional Examples
+## Common usage patterns
 
 ### Responsive
 
-The following example is a responsive sidenav that will trigger the `static` attribute on window resize.
+The following example adds `static` when the window is wide enough and removes it when the window is narrower, using the script from Setup.
 
 <div class="exampleWrapper">
   <!-- AURO-GENERATED-CONTENT:START (FILE:src=./../apiExamples/responsive.html) -->
@@ -133,9 +140,9 @@ The following example is a responsive sidenav that will trigger the `static` att
  
 </auro-accordion>
 
-## Restyle Component with CSS Variables
+## Restyle with CSS custom properties
 
-The component may be restyled by changing the values of the following token(s).
+Restyle the component by changing the values of the following tokens.
 
 <!-- Remove section if component does not have any component specific tokens -->
 
