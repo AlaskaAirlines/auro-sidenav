@@ -46,60 +46,48 @@ example farther down the page.
 _This code example is a wrapper around the native `window.matchMedia`. Though Sidenav functions in SSR, this specific 
 function has a dependency on the browser environment._
 
-```javascript
-// This design token variable can be whatever/from wherever you want
+<pre class="language-javascript"><code class="language-javascript">// This design token variable can be whatever/from wherever you want
 const DESIGN_TOKEN_VARIABLE = '--ds-grid-breakpoint-md';
 const breakpointPx = getComputedStyle(document.documentElement).getPropertyValue(DESIGN_TOKEN_VARIABLE)
 const mediaQueryString = `(min-width: ${breakpointPx})`
 const windowMediaMatcher = window.matchMedia(mediaQueryString);
-
-const toggleSidenavCollapse = (e) => {
+&#10;const toggleSidenavCollapse = (e) =&gt; {
   // ! CHANGE THIS ID TO TARGET YOUR DESIRED ELEMENT!
   const auroSidenavExample = document.getElementById("collapsible-example")
-
-  // onload does not include a match, manually specify it
+&#10;  // onload does not include a match, manually specify it
   if (e.matches === undefined) {
-    e.matches = window.innerWidth >= Number(breakpointPx.replace("px", ""))
+    e.matches = window.innerWidth &gt;= Number(breakpointPx.replace("px", ""))
   }
-
-  if (e.matches) {
+&#10;  if (e.matches) {
     auroSidenavExample?.setAttribute('static', '')
   } else {
     auroSidenavExample?.removeAttribute('static')
   }
 };
-
-windowMediaMatcher.onchange = toggleSidenavCollapse;
-window.onload = toggleSidenavCollapse;
-```
+&#10;windowMediaMatcher.onchange = toggleSidenavCollapse;
+window.onload = toggleSidenavCollapse;</code></pre>
 
 **NOTE:** When using the above code outside of React or other frameworks, please place your script tag somewhere below
 the sidenav in your HTML.
 
-```html
-<body>
-  <auro-sidenav id="my-sidenav">...</auro-sidenav>
-  <!-- somewhere below your sidenav... -->
-  <script>
+<pre class="language-html"><code class="language-html">&lt;body&gt;
+  &lt;auro-sidenav id="my-sidenav"&gt;...&lt;/auro-sidenav&gt;
+  &lt;!-- somewhere below your sidenav... --&gt;
+  &lt;script&gt;
     // script from above code block
-  </script>
-</body>
-```
+  &lt;/script&gt;
+&lt;/body&gt;</code></pre>
 
 You may also leverage things like `useMediaQuery` from React MUI, or similar media query functions.
 
-```javascript
-import * as React from 'react';
+<pre class="language-javascript"><code class="language-javascript">import * as React from 'react';
 import useMediaQuery from '@mui/material/useMediaQuery';
-
-export default function ResponsiveSidenav() {
+&#10;export default function ResponsiveSidenav() {
   const DESIGN_TOKEN_VARIABLE = '--ds-grid-breakpoint-md';
   const breakpointPx = getComputedStyle(document.documentElement).getPropertyValue(DESIGN_TOKEN_VARIABLE)
   const isMediumScreen = useMediaQuery(`(min-width: ${breakpointPx})`);
-
-  return <auro-sidenav static={isMediumScreen}>{`(min-width: ${breakpointPx}) matches: ${matches}`}</auro-sidenav>;
-}
-```
+&#10;  return &lt;auro-sidenav static={isMediumScreen}&gt;{`(min-width: ${breakpointPx}) matches: ${matches}`}&lt;/auro-sidenav&gt;;
+}</code></pre>
 <!-- AURO-GENERATED-CONTENT:END -->
 
 ## Example(s)
@@ -109,46 +97,44 @@ export default function ResponsiveSidenav() {
 The following example illustrates a common use case for the sidenav element that includes a navigation header, an accordion sub-nav action, as well as a link that will open to an external URL.
 
 <div class="exampleWrapper">
-  <!-- AURO-GENERATED-CONTENT:START (FILE:src=../apiExamples/basic.html) -->
-  <!-- The below content is automatically added from ../apiExamples/basic.html -->
-  <auro-sidenav static>
-    <span slot="heading">Pet travel policies</span>
-    <auro-sidenavitem href="/content/travel-info/pets">Pet travel overview</auro-sidenavitem>
-    <auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/pets-in-cabin">Pets in cabin</auro-sidenavitem>
-    <auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/pets-in-baggage-compartment">Pets in baggage compartment</auro-sidenavitem>
-    <auro-sidenavitem href="/content/travel-info/policies/pets-traveling-hawaii">Traveling to Hawaii</auro-sidenavitem>
-    <auro-sidenavitem href="/content/travel-info/policies/pets-traveling-international" target="_blank">International travel with pets</auro-sidenavitem>
-    <auro-sidenavsection>
-      <span slot="trigger">FAQ</span>
-      <auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/banfield-qa#safe-to-fly">Is it safe to fly with my pet?</auro-sidenavitem>
-      <auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/banfield-qa#certain-breeds-prohibited">Why are certain breeds prohibited from flying in the cargo compartment?</auro-sidenavitem>
-      <auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/banfield-qa#dog-info" target="_blank">Dogs</auro-sidenavitem>
-      <auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/banfield-qa#cat-info" target="_blank">Cats</auro-sidenavitem>
-    </auro-sidenavsection>
-  </auro-sidenav>
-  <!-- AURO-GENERATED-CONTENT:END -->
+<!-- AURO-GENERATED-CONTENT:START (FILE:src=../apiExamples/basic.html) -->
+<!-- The below content is automatically added from ../apiExamples/basic.html -->
+<auro-sidenav static>
+<span slot="heading">Pet travel policies</span>
+<auro-sidenavitem href="/content/travel-info/pets">Pet travel overview</auro-sidenavitem>
+<auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/pets-in-cabin">Pets in cabin</auro-sidenavitem>
+<auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/pets-in-baggage-compartment">Pets in baggage compartment</auro-sidenavitem>
+<auro-sidenavitem href="/content/travel-info/policies/pets-traveling-hawaii">Traveling to Hawaii</auro-sidenavitem>
+<auro-sidenavitem href="/content/travel-info/policies/pets-traveling-international" target="_blank">International travel with pets</auro-sidenavitem>
+<auro-sidenavsection>
+<span slot="trigger">FAQ</span>
+<auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/banfield-qa#safe-to-fly">Is it safe to fly with my pet?</auro-sidenavitem>
+<auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/banfield-qa#certain-breeds-prohibited">Why are certain breeds prohibited from flying in the cargo compartment?</auro-sidenavitem>
+<auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/banfield-qa#dog-info" target="_blank">Dogs</auro-sidenavitem>
+<auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/banfield-qa#cat-info" target="_blank">Cats</auro-sidenavitem>
+</auro-sidenavsection>
+</auro-sidenav>
+<!-- AURO-GENERATED-CONTENT:END -->
 </div>
 <auro-accordion alignRight>
-  <span slot="trigger">See code</span>
+<span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=../apiExamples/basic.html) -->
 <!-- The below code snippet is automatically added from ../apiExamples/basic.html -->
 
-```html
-<auro-sidenav static>
-  <span slot="heading">Pet travel policies</span>
-  <auro-sidenavitem href="/content/travel-info/pets">Pet travel overview</auro-sidenavitem>
-  <auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/pets-in-cabin">Pets in cabin</auro-sidenavitem>
-  <auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/pets-in-baggage-compartment">Pets in baggage compartment</auro-sidenavitem>
-  <auro-sidenavitem href="/content/travel-info/policies/pets-traveling-hawaii">Traveling to Hawaii</auro-sidenavitem>
-  <auro-sidenavitem href="/content/travel-info/policies/pets-traveling-international" target="_blank">International travel with pets</auro-sidenavitem>
-  <auro-sidenavsection>
-    <span slot="trigger">FAQ</span>
-    <auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/banfield-qa#safe-to-fly">Is it safe to fly with my pet?</auro-sidenavitem>
-    <auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/banfield-qa#certain-breeds-prohibited">Why are certain breeds prohibited from flying in the cargo compartment?</auro-sidenavitem>
-    <auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/banfield-qa#dog-info" target="_blank">Dogs</auro-sidenavitem>
-    <auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/banfield-qa#cat-info" target="_blank">Cats</auro-sidenavitem>
-  </auro-sidenavsection>
-</auro-sidenav>
-```
+<pre class="language-html"><code class="language-html">&lt;auro-sidenav static&gt;
+  &lt;span slot="heading"&gt;Pet travel policies&lt;/span&gt;
+  &lt;auro-sidenavitem href="/content/travel-info/pets"&gt;Pet travel overview&lt;/auro-sidenavitem&gt;
+  &lt;auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/pets-in-cabin"&gt;Pets in cabin&lt;/auro-sidenavitem&gt;
+  &lt;auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/pets-in-baggage-compartment"&gt;Pets in baggage compartment&lt;/auro-sidenavitem&gt;
+  &lt;auro-sidenavitem href="/content/travel-info/policies/pets-traveling-hawaii"&gt;Traveling to Hawaii&lt;/auro-sidenavitem&gt;
+  &lt;auro-sidenavitem href="/content/travel-info/policies/pets-traveling-international" target="_blank"&gt;International travel with pets&lt;/auro-sidenavitem&gt;
+  &lt;auro-sidenavsection&gt;
+    &lt;span slot="trigger"&gt;FAQ&lt;/span&gt;
+    &lt;auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/banfield-qa#safe-to-fly"&gt;Is it safe to fly with my pet?&lt;/auro-sidenavitem&gt;
+    &lt;auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/banfield-qa#certain-breeds-prohibited"&gt;Why are certain breeds prohibited from flying in the cargo compartment?&lt;/auro-sidenavitem&gt;
+    &lt;auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/banfield-qa#dog-info" target="_blank"&gt;Dogs&lt;/auro-sidenavitem&gt;
+    &lt;auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/banfield-qa#cat-info" target="_blank"&gt;Cats&lt;/auro-sidenavitem&gt;
+  &lt;/auro-sidenavsection&gt;
+&lt;/auro-sidenav&gt;</code></pre>
 <!-- AURO-GENERATED-CONTENT:END -->
 </auro-accordion>
