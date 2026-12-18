@@ -42,9 +42,9 @@ import tokensCss from "./styles/tokens.scss";
  *
  * @csspart accordion-root - The `auro-accordion` element that wraps the heading and the links, rendered unless `static` is set. {@relevantWhen !static}
  *
- * @slot - The navigation links and sections, built with `auro-sidenavitem` and `auro-sidenavsection` elements.
- * @slot ariaLabel - Text that screen readers announce as the name of the navigation, such as "History of Alaska Airlines". Defaults to "Main".
- * @slot heading - The heading shown above the links. When the sidenav isn't `static`, it's also the button that expands and collapses the links.
+ * @slot - The navigation links and sections, built with `auro-sidenavitem` and `auro-sidenavsection` elements. {@category ui}
+ * @slot ariaLabel - Text that screen readers announce as the name of the navigation, such as "History of Alaska Airlines". Defaults to "Main". {@category a11y}
+ * @slot heading - The heading shown above the links. When the sidenav isn't `static`, it's also the button that expands and collapses the links. {@category ui}
  */
 
 // build the component class
@@ -74,6 +74,7 @@ export class AuroSideNav extends LitElement {
 
       /**
        * Keeps the sidenav open so it can't be collapsed. Without it, the heading becomes a button that expands and collapses the links.
+       * @category behavior
        */
       static: {
         type: Boolean,
