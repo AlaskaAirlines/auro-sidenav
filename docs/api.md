@@ -83,9 +83,9 @@ Example:
 
 ### Slots
 
-| Name      | Description                                         |
-| --------- | --------------------------------------------------- |
-| (default) | The link's visible content: text, an icon, or both. |
+| Name      | Category | Description                                         |
+| --------- | -------- | --------------------------------------------------- |
+| (default) | ui       | The link's visible content: text, an icon, or both. |
 
 ### CSS shadow parts
 
@@ -204,10 +204,10 @@ Example:
 
 ### Slots
 
-| Name      | Description                                                                                                                                     |
-| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| (default) | The content revealed when the accordion expands.                                                                                                |
-| trigger   | The text or content shown in the trigger, such as a short heading. Use presentational content only, because the trigger is a native `<button>`. |
+| Name      | Category | Description                                                                                                                                     |
+| --------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| (default) | ui       | The content revealed when the accordion expands.                                                                                                |
+| trigger   | ui       | The text or content shown in the trigger, such as a short heading. Use presentational content only, because the trigger is a native `<button>`. |
 
 ### CSS shadow parts
 
