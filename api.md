@@ -20,9 +20,9 @@ Example:
 
 ### Properties and attributes
 
-| Properties | Attributes | Modifiers | Type    | Default | Description                                                                                                                     |
-| ---------- | ---------- | --------- | ------- | ------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| static     | static     |           | boolean |         | Keeps the sidenav open so it can't be collapsed. Without it, the heading becomes a button that expands and collapses the links. |
+| Properties | Attributes | Modifiers | Type    | Default | Category | Description                                                                                                                     |
+| ---------- | ---------- | --------- | ------- | ------- | -------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| static     | static     |           | boolean |         | behavior | Keeps the sidenav open so it can't be collapsed. Without it, the heading becomes a button that expands and collapses the links. |
 
 ### Methods
 
@@ -32,11 +32,11 @@ Example:
 
 ### Slots
 
-| Name      | Description                                                                                                                    |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| (default) | The navigation links and sections, built with `auro-sidenavitem` and `auro-sidenavsection` elements.                           |
-| ariaLabel | Text that screen readers announce as the name of the navigation, such as "History of Alaska Airlines". Defaults to "Main".     |
-| heading   | The heading shown above the links. When the sidenav isn't `static`, it's also the button that expands and collapses the links. |
+| Name      | Category | Description                                                                                                                    |
+| --------- | -------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| (default) | ui       | The navigation links and sections, built with `auro-sidenavitem` and `auro-sidenavsection` elements.                           |
+| heading   | ui       | The heading shown above the links. When the sidenav isn't `static`, it's also the button that expands and collapses the links. |
+| ariaLabel | a11y     | Text that screen readers announce as the name of the navigation, such as "History of Alaska Airlines". Defaults to "Main".     |
 
 ### CSS shadow parts
 
@@ -82,9 +82,9 @@ Example:
 
 ### Slots
 
-| Name      | Description                                         |
-| --------- | --------------------------------------------------- |
-| (default) | The link's visible content: text, an icon, or both. |
+| Name      | Category | Description                                         |
+| --------- | -------- | --------------------------------------------------- |
+| (default) | ui       | The link's visible content: text, an icon, or both. |
 
 ### CSS shadow parts
 
@@ -201,10 +201,10 @@ Example:
 
 ### Slots
 
-| Name      | Description                                                                                                                                     |
-| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| (default) | The content revealed when the accordion expands.                                                                                                |
-| trigger   | The text or content shown in the trigger, such as a short heading. Use presentational content only, because the trigger is a native `<button>`. |
+| Name      | Category | Description                                                                                                                                     |
+| --------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| (default) | ui       | The content revealed when the accordion expands.                                                                                                |
+| trigger   | ui       | The text or content shown in the trigger, such as a short heading. Use presentational content only, because the trigger is a native `<button>`. |
 
 ### CSS shadow parts
 
@@ -232,6 +232,8 @@ Example:
 | --ds-auro-accordion-trigger-color                       | Color of the trigger text.                                                                        |
 | --ds-auro-accordion-trigger-icon-color                  | Color of the chevron icon.                                                                        |
 <!-- AURO-GENERATED-CONTENT:END -->
+<!-- AURO-GENERATED-CONTENT:START (FILE:src=./../docs/pages/examples.md) -->
+<!-- The below content is automatically added from ./../docs/pages/examples.md -->
 
 ## Basic
 
@@ -259,7 +261,6 @@ Example:
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/basic.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/basic.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-sidenav static&gt;
   &lt;span slot="heading"&gt;Pet travel policies&lt;/span&gt;
   &lt;auro-sidenavitem href="/content/travel-info/pets"&gt;Pet travel overview&lt;/auro-sidenavitem&gt;
@@ -298,7 +299,6 @@ The `<auro-sidenavitem>` element is an [extension](https://lit.dev/docs/componen
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=../apiExamples/sidenavitem.html) -->
 <!-- The below code snippet is automatically added from ../apiExamples/sidenavitem.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-sidenav static&gt;
   &lt;span slot="heading"&gt;Airlines&lt;/span&gt;
   &lt;auro-sidenavitem href="/" target="_blank"&gt;Alaska Airlines&lt;/auro-sidenavitem&gt;
@@ -342,7 +342,6 @@ For more options, see the [auro-accordion documentation](https://auro.alaskaair.
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=../apiExamples/sidenavsection.html) -->
 <!-- The below code snippet is automatically added from ../apiExamples/sidenavsection.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-sidenav static&gt;
   &lt;span slot="heading"&gt;Helpful links&lt;/span&gt;
   &lt;auro-sidenavsection&gt;
@@ -387,7 +386,6 @@ Add `selected` to an `<auro-sidenavitem>` to mark it as the current item. When s
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=../apiExamples/selected.html) -->
 <!-- The below code snippet is automatically added from ../apiExamples/selected.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-sidenav static&gt;
   &lt;span slot="heading"&gt;Favorite in-flight meal&lt;/span&gt;
   &lt;auro-sidenavitem&gt;Signature Fruit and Cheese Platter&lt;/auro-sidenavitem&gt;
@@ -420,7 +418,6 @@ Add `static` to keep the sidenav open at all times. Without it, the heading beco
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=../apiExamples/static.html) -->
 <!-- The below code snippet is automatically added from ../apiExamples/static.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-sidenav static&gt;
     &lt;span slot="heading"&gt;Side navigation that stays open&lt;/span&gt;
     &lt;auro-sidenavitem href="/content/travel-info/pets"&gt;Pet travel overview&lt;/auro-sidenavitem&gt;
@@ -453,7 +450,6 @@ Use the `ariaLabel` slot to name the navigation for screen reader users, such as
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=../apiExamples/aria-label.html) -->
 <!-- The below code snippet is automatically added from ../apiExamples/aria-label.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-sidenav static&gt;
   &lt;span slot="ariaLabel"&gt;History of Alaska Airlines&lt;/span&gt;
   &lt;auro-sidenavitem href="/content/about-us/history"&gt;Historical overview&lt;/auro-sidenavitem&gt;
@@ -482,7 +478,6 @@ The `heading` slot holds the heading shown above the links. When the sidenav isn
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=../apiExamples/heading.html) -->
 <!-- The below code snippet is automatically added from ../apiExamples/heading.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-sidenav static&gt;
   &lt;span slot="heading"&gt;History of Alaska Airlines&lt;/span&gt;
   &lt;auro-sidenavitem href="/content/about-us/history"&gt;Historical overview&lt;/auro-sidenavitem&gt;
@@ -513,7 +508,6 @@ The following example adds `static` when the window is wide enough and removes i
 <span slot="trigger">See code</span>
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../apiExamples/responsive.html) -->
 <!-- The below code snippet is automatically added from ./../apiExamples/responsive.html -->
-
 <pre class="language-html"><code class="language-html">&lt;auro-sidenav id="collapsible-example"&gt;
   &lt;span slot="heading"&gt;Responsive sidenav&lt;/span&gt;
   &lt;auro-sidenavitem href="/content/about-us/history"&gt;Historical overview&lt;/auro-sidenavitem&gt;
@@ -530,7 +524,6 @@ Restyle the component by changing the values of the following tokens.
 <!-- Remove section if component does not have any component specific tokens -->
 <!-- AURO-GENERATED-CONTENT:START (CODE:src=./../src/styles/tokens.scss) -->
 <!-- The below code snippet is automatically added from ./../src/styles/tokens.scss -->
-
 <pre class="language-scss"><code class="language-scss">@use "@aurodesignsystem/design-tokens/dist/themes/alaska/SCSSVariables--alaska" as v;
 &#10;:host {
   --ds-auro-sidenav-text-color: var(--ds-basic-color-texticon-default, #{v.$ds-basic-color-texticon-default});
@@ -543,4 +536,5 @@ Restyle the component by changing the values of the following tokens.
   --ds-auro-sidenavsection-trigger-background-hover-color: var(--ds-advanced-color-state-background-hover, #{v.$ds-advanced-color-state-background-hover});
   --ds-auro-sidenavsection-trigger-border-color: transparent;
 }</code></pre>
+<!-- AURO-GENERATED-CONTENT:END -->
 <!-- AURO-GENERATED-CONTENT:END -->
