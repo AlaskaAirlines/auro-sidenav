@@ -19,9 +19,9 @@ Example:
 
 ### Properties and attributes
 
-| Properties | Attributes | Modifiers | Type    | Default | Description                                                                                                                     |
-| ---------- | ---------- | --------- | ------- | ------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| static     | static     |           | boolean |         | Keeps the sidenav open so it can't be collapsed. Without it, the heading becomes a button that expands and collapses the links. |
+| Properties | Attributes | Modifiers | Type    | Default | Category | Description                                                                                                                     |
+| ---------- | ---------- | --------- | ------- | ------- | -------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| static     | static     |           | boolean |         | behavior | Keeps the sidenav open so it can't be collapsed. Without it, the heading becomes a button that expands and collapses the links. |
 
 ### Methods
 
@@ -31,11 +31,11 @@ Example:
 
 ### Slots
 
-| Name      | Description                                                                                                                    |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| (default) | The navigation links and sections, built with `auro-sidenavitem` and `auro-sidenavsection` elements.                           |
-| ariaLabel | Text that screen readers announce as the name of the navigation, such as "History of Alaska Airlines". Defaults to "Main".     |
-| heading   | The heading shown above the links. When the sidenav isn't `static`, it's also the button that expands and collapses the links. |
+| Name      | Category | Description                                                                                                                    |
+| --------- | -------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| (default) | ui       | The navigation links and sections, built with `auro-sidenavitem` and `auro-sidenavsection` elements.                           |
+| heading   | ui       | The heading shown above the links. When the sidenav isn't `static`, it's also the button that expands and collapses the links. |
+| ariaLabel | a11y     | Text that screen readers announce as the name of the navigation, such as "History of Alaska Airlines". Defaults to "Main".     |
 
 ### CSS shadow parts
 
@@ -83,9 +83,9 @@ Example:
 
 ### Slots
 
-| Name      | Description                                         |
-| --------- | --------------------------------------------------- |
-| (default) | The link's visible content: text, an icon, or both. |
+| Name      | Category | Description                                         |
+| --------- | -------- | --------------------------------------------------- |
+| (default) | ui       | The link's visible content: text, an icon, or both. |
 
 ### CSS shadow parts
 
@@ -204,10 +204,10 @@ Example:
 
 ### Slots
 
-| Name      | Description                                                                                                                                     |
-| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| (default) | The content revealed when the accordion expands.                                                                                                |
-| trigger   | The text or content shown in the trigger, such as a short heading. Use presentational content only, because the trigger is a native `<button>`. |
+| Name      | Category | Description                                                                                                                                     |
+| --------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| (default) | ui       | The content revealed when the accordion expands.                                                                                                |
+| trigger   | ui       | The text or content shown in the trigger, such as a short heading. Use presentational content only, because the trigger is a native `<button>`. |
 
 ### CSS shadow parts
 
