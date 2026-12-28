@@ -82,17 +82,17 @@ If your project can't process JS assets, use the pre-processed assets. Legacy br
 
 <pre class="language-html"><code class="language-html">&lt;auro-sidenav static&gt;
   &lt;span slot="heading"&gt;Pet travel policies&lt;/span&gt;
-  &lt;auro-sidenavitem href="/content/travel-info/pets"&gt;Pet travel overview&lt;/auro-sidenavitem&gt;
-  &lt;auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/pets-in-cabin"&gt;Pets in cabin&lt;/auro-sidenavitem&gt;
-  &lt;auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/pets-in-baggage-compartment"&gt;Pets in baggage compartment&lt;/auro-sidenavitem&gt;
-  &lt;auro-sidenavitem href="/content/travel-info/policies/pets-traveling-hawaii"&gt;Traveling to Hawaii&lt;/auro-sidenavitem&gt;
-  &lt;auro-sidenavitem href="/content/travel-info/policies/pets-traveling-international" target="_blank"&gt;International travel with pets&lt;/auro-sidenavitem&gt;
+  &lt;auro-sidenavitem href="https://www.alaskaair.com/content/travel-info/pets"&gt;Pet travel overview&lt;/auro-sidenavitem&gt;
+  &lt;auro-sidenavitem href="https://www.alaskaair.com/content/travel-info/policies/pets-traveling-with-pets/pets-in-cabin"&gt;Pets in cabin&lt;/auro-sidenavitem&gt;
+  &lt;auro-sidenavitem href="https://www.alaskaair.com/content/travel-info/policies/pets-traveling-with-pets/pets-in-baggage-compartment"&gt;Pets in baggage compartment&lt;/auro-sidenavitem&gt;
+  &lt;auro-sidenavitem href="https://www.alaskaair.com/content/travel-info/policies/pets-traveling-hawaii"&gt;Traveling to Hawaii&lt;/auro-sidenavitem&gt;
+  &lt;auro-sidenavitem href="https://www.alaskaair.com/content/travel-info/policies/pets-traveling-international" target="_blank"&gt;International travel with pets&lt;/auro-sidenavitem&gt;
   &lt;auro-sidenavsection&gt;
     &lt;span slot="trigger"&gt;FAQ&lt;/span&gt;
-    &lt;auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/banfield-qa#safe-to-fly"&gt;Is it safe to fly with my pet?&lt;/auro-sidenavitem&gt;
-    &lt;auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/banfield-qa#certain-breeds-prohibited"&gt;Why are certain breeds prohibited from flying in the cargo compartment?&lt;/auro-sidenavitem&gt;
-    &lt;auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/banfield-qa#dog-info" target="_blank"&gt;Dogs&lt;/auro-sidenavitem&gt;
-    &lt;auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/banfield-qa#cat-info" target="_blank"&gt;Cats&lt;/auro-sidenavitem&gt;
+    &lt;auro-sidenavitem href="https://www.alaskaair.com/content/travel-info/policies/pets-traveling-with-pets/banfield-qa#safe-to-fly"&gt;Is it safe to fly with my pet?&lt;/auro-sidenavitem&gt;
+    &lt;auro-sidenavitem href="https://www.alaskaair.com/content/travel-info/policies/pets-traveling-with-pets/banfield-qa#certain-breeds-prohibited"&gt;Why are certain breeds prohibited from flying in the cargo compartment?&lt;/auro-sidenavitem&gt;
+    &lt;auro-sidenavitem href="https://www.alaskaair.com/content/travel-info/policies/pets-traveling-with-pets/banfield-qa#dog-info" target="_blank"&gt;Dogs&lt;/auro-sidenavitem&gt;
+    &lt;auro-sidenavitem href="https://www.alaskaair.com/content/travel-info/policies/pets-traveling-with-pets/banfield-qa#cat-info" target="_blank"&gt;Cats&lt;/auro-sidenavitem&gt;
   &lt;/auro-sidenavsection&gt;
 &lt;/auro-sidenav&gt;</code></pre>
 <!-- AURO-GENERATED-CONTENT:END -->
@@ -125,9 +125,9 @@ These calls create `<custom-sidenav>`, `<custom-sidenavitem>`, and `<custom-side
 <!-- The below content is automatically added from ./apiExamples/custom.html -->
 <custom-sidenav static>
 <span slot="heading">Alaska Airlines History</span>
-<custom-sidenavitem href="/content/about-us/history">Historical overview</custom-sidenavitem>
-<custom-sidenavitem href="/content/about-us/history/history-by-decade">History by decade</custom-sidenavitem>
-<custom-sidenavitem href="/content/about-us/history/pioneers">Alaska Airlines pioneers</custom-sidenavitem>
+<custom-sidenavitem href="https://www.alaskaair.com/content/about-us/history">Historical overview</custom-sidenavitem>
+<custom-sidenavitem href="https://www.alaskaair.com/content/about-us/history/history-by-decade">History by decade</custom-sidenavitem>
+<custom-sidenavitem href="https://www.alaskaair.com/content/about-us/history/pioneers">Alaska Airlines pioneers</custom-sidenavitem>
 </custom-sidenav>
 <!-- AURO-GENERATED-CONTENT:END -->
 </div>
@@ -138,9 +138,9 @@ These calls create `<custom-sidenav>`, `<custom-sidenavitem>`, and `<custom-side
 
 <pre class="language-html"><code class="language-html">&lt;custom-sidenav static&gt;
   &lt;span slot="heading"&gt;Alaska Airlines History&lt;/span&gt;
-  &lt;custom-sidenavitem href="/content/about-us/history"&gt;Historical overview&lt;/custom-sidenavitem&gt;
-  &lt;custom-sidenavitem href="/content/about-us/history/history-by-decade"&gt;History by decade&lt;/custom-sidenavitem&gt;
-  &lt;custom-sidenavitem href="/content/about-us/history/pioneers"&gt;Alaska Airlines pioneers&lt;/custom-sidenavitem&gt;
+  &lt;custom-sidenavitem href="https://www.alaskaair.com/content/about-us/history"&gt;Historical overview&lt;/custom-sidenavitem&gt;
+  &lt;custom-sidenavitem href="https://www.alaskaair.com/content/about-us/history/history-by-decade"&gt;History by decade&lt;/custom-sidenavitem&gt;
+  &lt;custom-sidenavitem href="https://www.alaskaair.com/content/about-us/history/pioneers"&gt;Alaska Airlines pioneers&lt;/custom-sidenavitem&gt;
 &lt;/custom-sidenav&gt;</code></pre>
 <!-- AURO-GENERATED-CONTENT:END -->
 </auro-accordion>
