@@ -25,7 +25,7 @@ import tokensCss from "./styles/tokens.scss";
  * <auro-sidenav static>
  *   <auro-sidenavsection>
  *     <span slot="trigger">FAQ</span>
- *     <auro-sidenavitem href="/content/travel-info/pets">Pet travel overview</auro-sidenavitem>
+ *     <auro-sidenavitem href="https://www.alaskaair.com/content/travel-info/pets">Pet travel overview</auro-sidenavitem>
  *   </auro-sidenavsection>
  * </auro-sidenav>
  * ```

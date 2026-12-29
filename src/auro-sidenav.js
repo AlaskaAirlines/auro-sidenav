@@ -31,7 +31,7 @@ import tokensCss from "./styles/tokens.scss";
  * ```html
  * <auro-sidenav static>
  *   <span slot="heading">Pet travel policies</span>
- *   <auro-sidenavitem href="/content/travel-info/pets">Pet travel overview</auro-sidenavitem>
+ *   <auro-sidenavitem href="https://www.alaskaair.com/content/travel-info/pets">Pet travel overview</auro-sidenavitem>
  * </auro-sidenav>
  * ```
  *
