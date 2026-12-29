@@ -13,7 +13,7 @@ Example:
 ```html
 <auro-sidenav static>
   <span slot="heading">Pet travel policies</span>
-  <auro-sidenavitem href="/content/travel-info/pets">Pet travel overview</auro-sidenavitem>
+  <auro-sidenavitem href="https://www.alaskaair.com/content/travel-info/pets">Pet travel overview</auro-sidenavitem>
 </auro-sidenav>
 ```
 
@@ -63,7 +63,7 @@ Example:
 
 ```html
 <auro-sidenav static>
-  <auro-sidenavitem href="/content/travel-info/pets">Pet travel overview</auro-sidenavitem>
+  <auro-sidenavitem href="https://www.alaskaair.com/content/travel-info/pets">Pet travel overview</auro-sidenavitem>
 </auro-sidenav>
 ```
 
@@ -183,7 +183,7 @@ Example:
 <auro-sidenav static>
   <auro-sidenavsection>
     <span slot="trigger">FAQ</span>
-    <auro-sidenavitem href="/content/travel-info/pets">Pet travel overview</auro-sidenavitem>
+    <auro-sidenavitem href="https://www.alaskaair.com/content/travel-info/pets">Pet travel overview</auro-sidenavitem>
   </auro-sidenavsection>
 </auro-sidenav>
 ```
