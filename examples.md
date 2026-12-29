@@ -5,17 +5,17 @@
 <!-- The below content is automatically added from ./../apiExamples/basic.html -->
 <auro-sidenav static>
 <span slot="heading">Pet travel policies</span>
-<auro-sidenavitem href="/content/travel-info/pets">Pet travel overview</auro-sidenavitem>
-<auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/pets-in-cabin">Pets in cabin</auro-sidenavitem>
-<auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/pets-in-baggage-compartment">Pets in baggage compartment</auro-sidenavitem>
-<auro-sidenavitem href="/content/travel-info/policies/pets-traveling-hawaii">Traveling to Hawaii</auro-sidenavitem>
-<auro-sidenavitem href="/content/travel-info/policies/pets-traveling-international" target="_blank">International travel with pets</auro-sidenavitem>
+<auro-sidenavitem href="https://www.alaskaair.com/content/travel-info/pets">Pet travel overview</auro-sidenavitem>
+<auro-sidenavitem href="https://www.alaskaair.com/content/travel-info/policies/pets-traveling-with-pets/pets-in-cabin">Pets in cabin</auro-sidenavitem>
+<auro-sidenavitem href="https://www.alaskaair.com/content/travel-info/policies/pets-traveling-with-pets/pets-in-baggage-compartment">Pets in baggage compartment</auro-sidenavitem>
+<auro-sidenavitem href="https://www.alaskaair.com/content/travel-info/policies/pets-traveling-hawaii">Traveling to Hawaii</auro-sidenavitem>
+<auro-sidenavitem href="https://www.alaskaair.com/content/travel-info/policies/pets-traveling-international" target="_blank">International travel with pets</auro-sidenavitem>
 <auro-sidenavsection>
 <span slot="trigger">FAQ</span>
-<auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/banfield-qa#safe-to-fly">Is it safe to fly with my pet?</auro-sidenavitem>
-<auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/banfield-qa#certain-breeds-prohibited">Why are certain breeds prohibited from flying in the cargo compartment?</auro-sidenavitem>
-<auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/banfield-qa#dog-info" target="_blank">Dogs</auro-sidenavitem>
-<auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/banfield-qa#cat-info" target="_blank">Cats</auro-sidenavitem>
+<auro-sidenavitem href="https://www.alaskaair.com/content/travel-info/policies/pets-traveling-with-pets/banfield-qa#safe-to-fly">Is it safe to fly with my pet?</auro-sidenavitem>
+<auro-sidenavitem href="https://www.alaskaair.com/content/travel-info/policies/pets-traveling-with-pets/banfield-qa#certain-breeds-prohibited">Why are certain breeds prohibited from flying in the cargo compartment?</auro-sidenavitem>
+<auro-sidenavitem href="https://www.alaskaair.com/content/travel-info/policies/pets-traveling-with-pets/banfield-qa#dog-info" target="_blank">Dogs</auro-sidenavitem>
+<auro-sidenavitem href="https://www.alaskaair.com/content/travel-info/policies/pets-traveling-with-pets/banfield-qa#cat-info" target="_blank">Cats</auro-sidenavitem>
 </auro-sidenavsection>
 </auro-sidenav>
 <!-- AURO-GENERATED-CONTENT:END -->
@@ -27,17 +27,17 @@
 
 <pre class="language-html"><code class="language-html">&lt;auro-sidenav static&gt;
   &lt;span slot="heading"&gt;Pet travel policies&lt;/span&gt;
-  &lt;auro-sidenavitem href="/content/travel-info/pets"&gt;Pet travel overview&lt;/auro-sidenavitem&gt;
-  &lt;auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/pets-in-cabin"&gt;Pets in cabin&lt;/auro-sidenavitem&gt;
-  &lt;auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/pets-in-baggage-compartment"&gt;Pets in baggage compartment&lt;/auro-sidenavitem&gt;
-  &lt;auro-sidenavitem href="/content/travel-info/policies/pets-traveling-hawaii"&gt;Traveling to Hawaii&lt;/auro-sidenavitem&gt;
-  &lt;auro-sidenavitem href="/content/travel-info/policies/pets-traveling-international" target="_blank"&gt;International travel with pets&lt;/auro-sidenavitem&gt;
+  &lt;auro-sidenavitem href="https://www.alaskaair.com/content/travel-info/pets"&gt;Pet travel overview&lt;/auro-sidenavitem&gt;
+  &lt;auro-sidenavitem href="https://www.alaskaair.com/content/travel-info/policies/pets-traveling-with-pets/pets-in-cabin"&gt;Pets in cabin&lt;/auro-sidenavitem&gt;
+  &lt;auro-sidenavitem href="https://www.alaskaair.com/content/travel-info/policies/pets-traveling-with-pets/pets-in-baggage-compartment"&gt;Pets in baggage compartment&lt;/auro-sidenavitem&gt;
+  &lt;auro-sidenavitem href="https://www.alaskaair.com/content/travel-info/policies/pets-traveling-hawaii"&gt;Traveling to Hawaii&lt;/auro-sidenavitem&gt;
+  &lt;auro-sidenavitem href="https://www.alaskaair.com/content/travel-info/policies/pets-traveling-international" target="_blank"&gt;International travel with pets&lt;/auro-sidenavitem&gt;
   &lt;auro-sidenavsection&gt;
     &lt;span slot="trigger"&gt;FAQ&lt;/span&gt;
-    &lt;auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/banfield-qa#safe-to-fly"&gt;Is it safe to fly with my pet?&lt;/auro-sidenavitem&gt;
-    &lt;auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/banfield-qa#certain-breeds-prohibited"&gt;Why are certain breeds prohibited from flying in the cargo compartment?&lt;/auro-sidenavitem&gt;
-    &lt;auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/banfield-qa#dog-info" target="_blank"&gt;Dogs&lt;/auro-sidenavitem&gt;
-    &lt;auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/banfield-qa#cat-info" target="_blank"&gt;Cats&lt;/auro-sidenavitem&gt;
+    &lt;auro-sidenavitem href="https://www.alaskaair.com/content/travel-info/policies/pets-traveling-with-pets/banfield-qa#safe-to-fly"&gt;Is it safe to fly with my pet?&lt;/auro-sidenavitem&gt;
+    &lt;auro-sidenavitem href="https://www.alaskaair.com/content/travel-info/policies/pets-traveling-with-pets/banfield-qa#certain-breeds-prohibited"&gt;Why are certain breeds prohibited from flying in the cargo compartment?&lt;/auro-sidenavitem&gt;
+    &lt;auro-sidenavitem href="https://www.alaskaair.com/content/travel-info/policies/pets-traveling-with-pets/banfield-qa#dog-info" target="_blank"&gt;Dogs&lt;/auro-sidenavitem&gt;
+    &lt;auro-sidenavitem href="https://www.alaskaair.com/content/travel-info/policies/pets-traveling-with-pets/banfield-qa#cat-info" target="_blank"&gt;Cats&lt;/auro-sidenavitem&gt;
   &lt;/auro-sidenavsection&gt;
 &lt;/auro-sidenav&gt;</code></pre>
 <!-- AURO-GENERATED-CONTENT:END -->
@@ -52,7 +52,7 @@ The `<auro-sidenavitem>` element is an [extension](https://lit.dev/docs/componen
 <!-- The below content is automatically added from ../apiExamples/sidenavitem.html -->
 <auro-sidenav static>
 <span slot="heading">Airlines</span>
-<auro-sidenavitem href="/" target="_blank">Alaska Airlines</auro-sidenavitem>
+<auro-sidenavitem href="https://www.alaskaair.com/" target="_blank">Alaska Airlines</auro-sidenavitem>
 <auro-sidenavitem href="https://www.aa.com/" target="_blank">American Airlines</auro-sidenavitem>
 <auro-sidenavitem href="https://www.britishairways.com/" target="_blank">British Airways</auro-sidenavitem>
 <auro-sidenavitem href="https://www.jal.co.jp/" target="_blank">Japan Airlines</auro-sidenavitem>
@@ -66,7 +66,7 @@ The `<auro-sidenavitem>` element is an [extension](https://lit.dev/docs/componen
 
 <pre class="language-html"><code class="language-html">&lt;auro-sidenav static&gt;
   &lt;span slot="heading"&gt;Airlines&lt;/span&gt;
-  &lt;auro-sidenavitem href="/" target="_blank"&gt;Alaska Airlines&lt;/auro-sidenavitem&gt;
+  &lt;auro-sidenavitem href="https://www.alaskaair.com/" target="_blank"&gt;Alaska Airlines&lt;/auro-sidenavitem&gt;
   &lt;auro-sidenavitem href="https://www.aa.com/" target="_blank"&gt;American Airlines&lt;/auro-sidenavitem&gt;
   &lt;auro-sidenavitem href="https://www.britishairways.com/" target="_blank"&gt;British Airways&lt;/auro-sidenavitem&gt;
   &lt;auro-sidenavitem href="https://www.jal.co.jp/" target="_blank"&gt;Japan Airlines&lt;/auro-sidenavitem&gt;
@@ -87,8 +87,8 @@ For more options, see the [auro-accordion documentation](https://auro.alaskaair.
 <span slot="heading">Helpful links</span>
 <auro-sidenavsection>
 <span slot="trigger">Reservations</span>
-<auro-sidenavitem href="/content/travel-info/accessible-services/airport-accessibility">Is it safe to fly with my pet?</auro-sidenavitem>
-<auro-sidenavitem href="/booking/reservation-lookup">Why are certain breeds prohibited from flying in the cargo compartment?</auro-sidenavitem>
+<auro-sidenavitem href="https://www.alaskaair.com/content/travel-info/accessible-services/airport-accessibility">Airport accessibility</auro-sidenavitem>
+<auro-sidenavitem href="https://www.alaskaair.com/booking/reservation-lookup">Find a reservation</auro-sidenavitem>
 </auro-sidenavsection>
 <auro-sidenavsection>
 <span slot="trigger">Hotels, cars, and rides</span>
@@ -97,8 +97,8 @@ For more options, see the [auro-accordion documentation](https://auro.alaskaair.
 </auro-sidenavsection>
 <auro-sidenavsection>
 <span slot="trigger">Animals</span>
-<auro-sidenavitem href="/content/travel-info/pets">Booking pet travel</auro-sidenavitem>
-<auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/banfield-qa">Pet travel FAQ</auro-sidenavitem>
+<auro-sidenavitem href="https://www.alaskaair.com/content/travel-info/pets">Booking pet travel</auro-sidenavitem>
+<auro-sidenavitem href="https://www.alaskaair.com/content/travel-info/policies/pets-traveling-with-pets/banfield-qa">Pet travel FAQ</auro-sidenavitem>
 </auro-sidenavsection>
 </auro-sidenav>
 <!-- AURO-GENERATED-CONTENT:END -->
@@ -112,8 +112,8 @@ For more options, see the [auro-accordion documentation](https://auro.alaskaair.
   &lt;span slot="heading"&gt;Helpful links&lt;/span&gt;
   &lt;auro-sidenavsection&gt;
     &lt;span slot="trigger"&gt;Reservations&lt;/span&gt;
-    &lt;auro-sidenavitem href="/content/travel-info/accessible-services/airport-accessibility"&gt;Is it safe to fly with my pet?&lt;/auro-sidenavitem&gt;
-    &lt;auro-sidenavitem href="/booking/reservation-lookup"&gt;Why are certain breeds prohibited from flying in the cargo compartment?&lt;/auro-sidenavitem&gt;
+    &lt;auro-sidenavitem href="https://www.alaskaair.com/content/travel-info/accessible-services/airport-accessibility"&gt;Airport accessibility&lt;/auro-sidenavitem&gt;
+    &lt;auro-sidenavitem href="https://www.alaskaair.com/booking/reservation-lookup"&gt;Find a reservation&lt;/auro-sidenavitem&gt;
   &lt;/auro-sidenavsection&gt;
   &lt;auro-sidenavsection&gt;
     &lt;span slot="trigger"&gt;Hotels, cars, and rides&lt;/span&gt;
@@ -122,8 +122,8 @@ For more options, see the [auro-accordion documentation](https://auro.alaskaair.
   &lt;/auro-sidenavsection&gt;
   &lt;auro-sidenavsection&gt;
     &lt;span slot="trigger"&gt;Animals&lt;/span&gt;
-    &lt;auro-sidenavitem href="/content/travel-info/pets"&gt;Booking pet travel&lt;/auro-sidenavitem&gt;
-    &lt;auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/banfield-qa"&gt;Pet travel FAQ&lt;/auro-sidenavitem&gt;
+    &lt;auro-sidenavitem href="https://www.alaskaair.com/content/travel-info/pets"&gt;Booking pet travel&lt;/auro-sidenavitem&gt;
+    &lt;auro-sidenavitem href="https://www.alaskaair.com/content/travel-info/policies/pets-traveling-with-pets/banfield-qa"&gt;Pet travel FAQ&lt;/auro-sidenavitem&gt;
   &lt;/auro-sidenavsection&gt;
 &lt;/auro-sidenav&gt;</code></pre>
 <!-- AURO-GENERATED-CONTENT:END -->
@@ -173,11 +173,11 @@ Add `static` to keep the sidenav open at all times. Without it, the heading beco
 <!-- The below content is automatically added from ../apiExamples/static.html -->
 <auro-sidenav static>
 <span slot="heading">Side navigation that stays open</span>
-<auro-sidenavitem href="/content/travel-info/pets">Pet travel overview</auro-sidenavitem>
-<auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/pets-in-cabin">Pets in cabin</auro-sidenavitem>
-<auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/pets-in-baggage-compartment">Pets in baggage compartment</auro-sidenavitem>
-<auro-sidenavitem href="/content/travel-info/policies/pets-traveling-hawaii">Traveling to Hawaii</auro-sidenavitem>
-<auro-sidenavitem href="/content/travel-info/policies/pets-traveling-international" target="_blank">International travel with pets</auro-sidenavitem>
+<auro-sidenavitem href="https://www.alaskaair.com/content/travel-info/pets">Pet travel overview</auro-sidenavitem>
+<auro-sidenavitem href="https://www.alaskaair.com/content/travel-info/policies/pets-traveling-with-pets/pets-in-cabin">Pets in cabin</auro-sidenavitem>
+<auro-sidenavitem href="https://www.alaskaair.com/content/travel-info/policies/pets-traveling-with-pets/pets-in-baggage-compartment">Pets in baggage compartment</auro-sidenavitem>
+<auro-sidenavitem href="https://www.alaskaair.com/content/travel-info/policies/pets-traveling-hawaii">Traveling to Hawaii</auro-sidenavitem>
+<auro-sidenavitem href="https://www.alaskaair.com/content/travel-info/policies/pets-traveling-international" target="_blank">International travel with pets</auro-sidenavitem>
 </auro-sidenav>
 <!-- AURO-GENERATED-CONTENT:END -->
 </div>
@@ -188,11 +188,11 @@ Add `static` to keep the sidenav open at all times. Without it, the heading beco
 
 <pre class="language-html"><code class="language-html">&lt;auro-sidenav static&gt;
     &lt;span slot="heading"&gt;Side navigation that stays open&lt;/span&gt;
-    &lt;auro-sidenavitem href="/content/travel-info/pets"&gt;Pet travel overview&lt;/auro-sidenavitem&gt;
-    &lt;auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/pets-in-cabin"&gt;Pets in cabin&lt;/auro-sidenavitem&gt;
-    &lt;auro-sidenavitem href="/content/travel-info/policies/pets-traveling-with-pets/pets-in-baggage-compartment"&gt;Pets in baggage compartment&lt;/auro-sidenavitem&gt;
-    &lt;auro-sidenavitem href="/content/travel-info/policies/pets-traveling-hawaii"&gt;Traveling to Hawaii&lt;/auro-sidenavitem&gt;
-    &lt;auro-sidenavitem href="/content/travel-info/policies/pets-traveling-international" target="_blank"&gt;International travel with pets&lt;/auro-sidenavitem&gt;
+    &lt;auro-sidenavitem href="https://www.alaskaair.com/content/travel-info/pets"&gt;Pet travel overview&lt;/auro-sidenavitem&gt;
+    &lt;auro-sidenavitem href="https://www.alaskaair.com/content/travel-info/policies/pets-traveling-with-pets/pets-in-cabin"&gt;Pets in cabin&lt;/auro-sidenavitem&gt;
+    &lt;auro-sidenavitem href="https://www.alaskaair.com/content/travel-info/policies/pets-traveling-with-pets/pets-in-baggage-compartment"&gt;Pets in baggage compartment&lt;/auro-sidenavitem&gt;
+    &lt;auro-sidenavitem href="https://www.alaskaair.com/content/travel-info/policies/pets-traveling-hawaii"&gt;Traveling to Hawaii&lt;/auro-sidenavitem&gt;
+    &lt;auro-sidenavitem href="https://www.alaskaair.com/content/travel-info/policies/pets-traveling-international" target="_blank"&gt;International travel with pets&lt;/auro-sidenavitem&gt;
 &lt;/auro-sidenav&gt;</code></pre>
 <!-- AURO-GENERATED-CONTENT:END -->
 </auro-accordion>
@@ -208,9 +208,9 @@ Use the `ariaLabel` slot to name the navigation for screen reader users, such as
 <!-- The below content is automatically added from ../apiExamples/aria-label.html -->
 <auro-sidenav static>
 <span slot="ariaLabel">History of Alaska Airlines</span>
-<auro-sidenavitem href="/content/about-us/history">Historical overview</auro-sidenavitem>
-<auro-sidenavitem href="/content/about-us/history/history-by-decade">History by decade</auro-sidenavitem>
-<auro-sidenavitem href="/content/about-us/history/pioneers">Alaska Airlines pioneers</auro-sidenavitem>
+<auro-sidenavitem href="https://www.alaskaair.com/content/about-us/history">Historical overview</auro-sidenavitem>
+<auro-sidenavitem href="https://www.alaskaair.com/content/about-us/history/history-by-decade">History by decade</auro-sidenavitem>
+<auro-sidenavitem href="https://www.alaskaair.com/content/about-us/history/pioneers">Alaska Airlines pioneers</auro-sidenavitem>
 </auro-sidenav>
 <!-- AURO-GENERATED-CONTENT:END -->
 </div>
@@ -221,9 +221,9 @@ Use the `ariaLabel` slot to name the navigation for screen reader users, such as
 
 <pre class="language-html"><code class="language-html">&lt;auro-sidenav static&gt;
   &lt;span slot="ariaLabel"&gt;History of Alaska Airlines&lt;/span&gt;
-  &lt;auro-sidenavitem href="/content/about-us/history"&gt;Historical overview&lt;/auro-sidenavitem&gt;
-  &lt;auro-sidenavitem href="/content/about-us/history/history-by-decade"&gt;History by decade&lt;/auro-sidenavitem&gt;
-  &lt;auro-sidenavitem href="/content/about-us/history/pioneers"&gt;Alaska Airlines pioneers&lt;/auro-sidenavitem&gt;
+  &lt;auro-sidenavitem href="https://www.alaskaair.com/content/about-us/history"&gt;Historical overview&lt;/auro-sidenavitem&gt;
+  &lt;auro-sidenavitem href="https://www.alaskaair.com/content/about-us/history/history-by-decade"&gt;History by decade&lt;/auro-sidenavitem&gt;
+  &lt;auro-sidenavitem href="https://www.alaskaair.com/content/about-us/history/pioneers"&gt;Alaska Airlines pioneers&lt;/auro-sidenavitem&gt;
 &lt;/auro-sidenav&gt;</code></pre>
 <!-- AURO-GENERATED-CONTENT:END -->
 </auro-accordion>
@@ -237,9 +237,9 @@ The `heading` slot holds the heading shown above the links. When the sidenav isn
 <!-- The below content is automatically added from ../apiExamples/heading.html -->
 <auro-sidenav static>
 <span slot="heading">History of Alaska Airlines</span>
-<auro-sidenavitem href="/content/about-us/history">Historical overview</auro-sidenavitem>
-<auro-sidenavitem href="/content/about-us/history/history-by-decade">History by decade</auro-sidenavitem>
-<auro-sidenavitem href="/content/about-us/history/pioneers">Alaska Airlines pioneers</auro-sidenavitem>
+<auro-sidenavitem href="https://www.alaskaair.com/content/about-us/history">Historical overview</auro-sidenavitem>
+<auro-sidenavitem href="https://www.alaskaair.com/content/about-us/history/history-by-decade">History by decade</auro-sidenavitem>
+<auro-sidenavitem href="https://www.alaskaair.com/content/about-us/history/pioneers">Alaska Airlines pioneers</auro-sidenavitem>
 </auro-sidenav>
 <!-- AURO-GENERATED-CONTENT:END -->
 </div>
@@ -250,9 +250,9 @@ The `heading` slot holds the heading shown above the links. When the sidenav isn
 
 <pre class="language-html"><code class="language-html">&lt;auro-sidenav static&gt;
   &lt;span slot="heading"&gt;History of Alaska Airlines&lt;/span&gt;
-  &lt;auro-sidenavitem href="/content/about-us/history"&gt;Historical overview&lt;/auro-sidenavitem&gt;
-  &lt;auro-sidenavitem href="/content/about-us/history/history-by-decade"&gt;History by decade&lt;/auro-sidenavitem&gt;
-  &lt;auro-sidenavitem href="/content/about-us/history/pioneers"&gt;Alaska Airlines pioneers&lt;/auro-sidenavitem&gt;
+  &lt;auro-sidenavitem href="https://www.alaskaair.com/content/about-us/history"&gt;Historical overview&lt;/auro-sidenavitem&gt;
+  &lt;auro-sidenavitem href="https://www.alaskaair.com/content/about-us/history/history-by-decade"&gt;History by decade&lt;/auro-sidenavitem&gt;
+  &lt;auro-sidenavitem href="https://www.alaskaair.com/content/about-us/history/pioneers"&gt;Alaska Airlines pioneers&lt;/auro-sidenavitem&gt;
 &lt;/auro-sidenav&gt;</code></pre>
 <!-- AURO-GENERATED-CONTENT:END -->
 </auro-accordion>
@@ -268,9 +268,9 @@ The following example adds `static` when the window is wide enough and removes i
 <!-- The below content is automatically added from ./../apiExamples/responsive.html -->
 <auro-sidenav id="collapsible-example">
 <span slot="heading">Responsive sidenav</span>
-<auro-sidenavitem href="/content/about-us/history">Historical overview</auro-sidenavitem>
-<auro-sidenavitem href="/content/about-us/history/history-by-decade">History by decade</auro-sidenavitem>
-<auro-sidenavitem href="/content/about-us/history/pioneers">Alaska Airlines pioneers</auro-sidenavitem>
+<auro-sidenavitem href="https://www.alaskaair.com/content/about-us/history">Historical overview</auro-sidenavitem>
+<auro-sidenavitem href="https://www.alaskaair.com/content/about-us/history/history-by-decade">History by decade</auro-sidenavitem>
+<auro-sidenavitem href="https://www.alaskaair.com/content/about-us/history/pioneers">Alaska Airlines pioneers</auro-sidenavitem>
 </auro-sidenav>
 <!-- AURO-GENERATED-CONTENT:END -->
 </div>
@@ -281,9 +281,9 @@ The following example adds `static` when the window is wide enough and removes i
 
 <pre class="language-html"><code class="language-html">&lt;auro-sidenav id="collapsible-example"&gt;
   &lt;span slot="heading"&gt;Responsive sidenav&lt;/span&gt;
-  &lt;auro-sidenavitem href="/content/about-us/history"&gt;Historical overview&lt;/auro-sidenavitem&gt;
-  &lt;auro-sidenavitem href="/content/about-us/history/history-by-decade"&gt;History by decade&lt;/auro-sidenavitem&gt;
-  &lt;auro-sidenavitem href="/content/about-us/history/pioneers"&gt;Alaska Airlines pioneers&lt;/auro-sidenavitem&gt;
+  &lt;auro-sidenavitem href="https://www.alaskaair.com/content/about-us/history"&gt;Historical overview&lt;/auro-sidenavitem&gt;
+  &lt;auro-sidenavitem href="https://www.alaskaair.com/content/about-us/history/history-by-decade"&gt;History by decade&lt;/auro-sidenavitem&gt;
+  &lt;auro-sidenavitem href="https://www.alaskaair.com/content/about-us/history/pioneers"&gt;Alaska Airlines pioneers&lt;/auro-sidenavitem&gt;
 &lt;/auro-sidenav&gt;</code></pre>
 <!-- AURO-GENERATED-CONTENT:END -->
 </auro-accordion>
